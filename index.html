@@ -397,6 +397,33 @@ input[type=file]::file-selector-button{height:48px;margin:0 12px 0 0;padding:0 1
 .lxb{padding:2px 14px 14px;border-top:1px solid var(--ln);animation:rise .25s var(--ease)}
 .lxs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.lxs div{background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:10px 6px;text-align:center}.lxs b{display:block;font:700 18px 'Chakra Petch',system-ui,sans-serif}.lxs span{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
 .lxk{font:700 11px 'Chakra Petch',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:14px 0 6px}.lxb p{margin:4px 0}.lxb textarea{margin-top:4px}
+/* unify */
+.mb h2,.wpanel h2{font:italic 700 clamp(24px,7.5vw,30px)/1 var(--disp);text-transform:uppercase;text-shadow:2px 2px 0 var(--brand);margin:6px 0 12px;overflow-wrap:anywhere}
+.wpanel .kick,.wpanel>div:first-child{letter-spacing:.2em}
+.wpanel{border-radius:22px 22px 0 0;border-top:4px solid var(--brand)}@media(min-width:521px){.wpanel{border-radius:0 22px 0 22px}}
+.wpanel button{border-radius:0 12px 0 12px;font:italic 700 14px var(--disp);letter-spacing:.04em}
+.wpanel [data-wcol],.wpanel [data-wccol]{border-radius:50%}
+.wpanel .wprimary,.wpanel .pri,.wpanel [data-wswitch]{box-shadow:0 3px 0 color-mix(in srgb,var(--brand) 55%,#000)}
+.witem{border-radius:0 14px 0 14px;border-left:5px solid var(--ln2)}.witem.active,.witem.on{border-left-color:var(--brand)}
+.wn b{font:italic 700 18px var(--disp)}
+.wform{border-radius:0 14px 0 14px}
+.mi2 button,.mbtn button{border-radius:0 12px 0 12px}.mbtn .pri{box-shadow:0 3px 0 color-mix(in srgb,var(--brand) 55%,#000)}
+.mb{border-radius:22px 22px 0 0;border-top:4px solid var(--brand)}@media(min-width:600px){.mb{border-radius:0 22px 0 22px}}
+#timer{border:2px solid var(--brand);border-radius:0 18px 0 18px}#timer .tm{font:italic 700 32px var(--disp)}#timer button{border-radius:0 10px 0 10px}
+#toast{border-radius:0 14px 0 14px;border-width:2px;font-weight:600}
+.dc{gap:8px}.dc span{display:block;margin-top:4px;line-height:1.35}.dc span+span{margin-top:2px}
+.dc button{padding:14px 14px 12px}
+.ph{padding:14px 14px 14px 16px;margin-bottom:10px}.ph b{font:italic 700 17px var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.subt button{white-space:nowrap;font-size:14px;letter-spacing:.04em;padding:0 2px}
+.mh{align-items:baseline;gap:10px}.mh span:last-child{font:700 11px Inter;letter-spacing:.06em;text-align:right;color:var(--mu);text-transform:uppercase}
+.shm b{display:block}.shm .meta{display:block}
+.card.pad>h3:first-child,.box h2{font:italic 700 16px var(--disp);letter-spacing:.12em;text-transform:uppercase}
+.st b{font-family:var(--disp)}
+input[type=number],input[type=text],input[type=date],input:not([type]),textarea,select{border-radius:0 12px 0 12px}
+.lsearch input{border-radius:0 14px 0 14px}
+.chip,#hs .chip{font-weight:700}
+.nx{border-left:6px solid var(--gc,var(--ln2))}.nx .st b:first-child{font:700 17px/1.2 var(--disp)}
+.tile b{white-space:nowrap;font-size:clamp(26px,7.6vw,38px)}.tiles.t1 .tile:first-child b{font-size:clamp(72px,24vw,96px)}
 /* nav + overlays */
 @media(max-width:899px){
  nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;padding:6px;gap:2px;border-radius:28px;border:1px solid var(--ln2);background:color-mix(in srgb,var(--sf) 94%,var(--bg));box-shadow:0 14px 34px -8px rgba(0,0,0,.7),0 0 0 1px color-mix(in srgb,var(--sx) 18%,transparent)}
@@ -1245,7 +1272,7 @@ function nextV(){fxT();const ns=names().map(n=>({n,t:hist(n).slice(-1)[0].ts})).
  const y=new Date().getFullYear(),Y=H.filter(s=>new Date(s.ts).getFullYear()==y),pr=prData().rec;
  const rdy=ns.filter(x=>x.u).length;let h=`<section class="card chero"><div class="cn">${rdy}</div><div><b>${rdy==1?"exercise is":"exercises are"} ready for more weight</b><p class="meta">Built from your logged sets and each rep range. Nothing changes until you press Apply.</p></div></section><h3 class="sec">Next session</h3>`;
  h+=ns.length?ns.map(({n})=>{const s=sug(n),L=hist(n),last=L[L.length-1],p=plat(n),r=pr[n],cur=slots(A.wk,"pull").concat(slots(A.wk,"push"),slots(A.wk,"legs")).some(x=>x.name==n);
-  return`<div class="card pad" style="margin-bottom:10px"><div class="st" style="padding-top:0"><div><b>${esc(n)}</b><div class="meta">Last ${ago(last.ts)}: ${last.sets.map(q=>q.w+"×"+q.r).join(" · ")}</div></div>${r&&r.e?`<span class="meta">e1RM ${fmt(r.e.v)} kg</span>`:""}${s.up?`<span class="bdg up">▲ +${inc(n)} kg</span>`:`<span class="bdg">Hold ${s.w} kg</span>`}</div>
+  return`<div class="card pad nx g-${fg(n).toLowerCase().replace(/[^a-z]/g,"")}" style="margin-bottom:10px"><div class="st" style="padding-top:0"><div><b>${esc(n)}</b><div class="meta">Last ${ago(last.ts)}: ${last.sets.map(q=>q.w+"×"+q.r).join(" · ")}</div></div>${r&&r.e?`<span class="meta">e1RM ${fmt(r.e.v)} kg</span>`:""}${s.up?`<span class="bdg up">▲ +${inc(n)} kg</span>`:`<span class="bdg">Hold ${s.w} kg</span>`}</div>
   <p class="meta" style="margin:4px 0">${esc(s.why)}</p>${p?`<p class="meta" style="color:var(--am);margin:4px 0">${esc(p)}</p>`:""}
   <div class="row" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="number" step="any" inputmode="decimal" value="${s.w}" data-fxw="${esc(n)}" aria-label="Weight for ${esc(n)}" style="max-width:110px"><span class="meta">kg${s.r?" × "+s.r+"+":""}</span><button class="btn pri" data-fx="apply" data-n="${esc(n)}" ${cur?"":"disabled"} style="margin-left:auto">Apply to week ${A.wk}</button></div>${cur?"":'<div class="meta">Not in this week’s program.</div>'}</div>`}).join(""):`<div class="card pad lempty">${ic("train")}<b>No targets yet</b><p class="meta">Finish a workout with weights and reps and your next-session targets appear here.</p><button class="btn pri" data-tab="train">Go to workout</button></div>`;
  h+=`<details class="card pad" style="margin:12px 0"><summary><b>Progression settings</b></summary><p class="meta">Weight added when every set reaches the top of the rep range (kg).</p><div class="fg">${[["s","Small lifts (raises, flys)"],["m","Presses & curls"],["b","Rows, legs, hinges"],["pl","Plateau after N sessions"]].map(([k,l])=>`<label>${l}<input type="number" step="any" min="0" inputmode="decimal" value="${T.prog[k]}" data-fxi="prog.${k}"></label>`).join("")}</div></details>
