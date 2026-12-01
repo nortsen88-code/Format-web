@@ -508,6 +508,57 @@ nav button{min-width:0;font:700 clamp(8.5px,2.5vw,10px)/1 var(--disp);letter-spa
 }
 body:has(#timer.on) #toast{bottom:calc(164px + env(safe-area-inset-bottom,0px))}
 @media(max-width:899px){body:has(#timer.on) .wrap{padding-bottom:calc(250px + env(safe-area-inset-bottom,0px))}.wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
+/* nav icons: chamfered solids, 2px miter stroke; active = filled with cut marks */
+nav button .ic.nv{stroke-width:2;stroke-linejoin:miter;stroke-linecap:butt;stroke-miterlimit:10}
+nav .ic.nv .o{fill:none}nav .ic.nv .k{fill:none}
+nav button.on .ic.nv .o{fill:currentColor}nav button.on .ic.nv .k{stroke:var(--bg)}
+/* backup status: dot only */
+.bkd{background:none;border:0;padding:13px;margin:-13px;display:inline-grid;place-items:center;cursor:pointer;border-radius:50%}
+.bkd i{width:9px;height:9px;border-radius:50%;background:var(--gn);display:block}.bkd.warn i{background:var(--am)}.bkd.bad i{background:var(--dgr)}
+
+/* ===== header control group, workspace close, desktop layout ===== */
+.wgrp{display:flex;align-items:center;min-width:0;max-width:62%}
+.wgrp #hs{display:inline-flex;flex:none;padding-left:16px}
+.wpanel{position:relative}
+.wx{position:sticky;top:0;float:right;z-index:3;width:36px;height:36px;margin:-6px -4px 0 8px;display:grid;place-items:center;padding:0;background:var(--sf2);color:var(--mu);border:1px solid var(--ln2);border-radius:0 10px 0 10px;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .1s}
+.wpanel .wx{display:grid;place-items:center;padding:0;line-height:0}.wx svg{display:block;margin:0}
+.wx:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wx:active{transform:scale(.92);background:color-mix(in srgb,var(--brand) 22%,var(--sf2));color:var(--tx)}
+@media(hover:hover){.wx:hover{color:var(--tx);border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--sf2))}}
+@media(min-width:900px){
+ body{padding-left:248px}
+ nav{display:flex;flex-direction:column;width:248px;padding:0 14px 20px;gap:2px;background:var(--sf);border-right:1px solid var(--ln2);overflow-y:auto}
+ nav::before{content:"FORMA";display:block;margin:0 -14px 14px;padding:26px 24px 20px;font:italic 900 30px/1 var(--disp);letter-spacing:.12em;border-top:4px solid var(--brand);border-bottom:1px solid var(--ln);background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 10%,transparent),transparent)}
+ nav::after{content:"TRAIN · TRACK · PROGRESS";display:block;margin-top:auto;padding:16px 10px 0;font:600 10px Inter;letter-spacing:.2em;color:var(--mu)}
+ nav button{padding:13px 16px;gap:14px;border-radius:0 12px 0 12px;font:700 13px var(--disp);letter-spacing:.14em;color:var(--mu);transition:background .15s,color .15s}
+ nav button.on::before{display:none}
+ nav button.on{background:color-mix(in srgb,var(--brand) 14%,var(--sf3));color:var(--tx);box-shadow:inset 3px 0 0 var(--brand)}
+ nav button:not(.on):hover{background:var(--hov);color:var(--tx)}
+ nav button .ic{width:22px;height:22px;transform:none}
+ header{padding:14px 40px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+ .hin{max-width:1200px;justify-content:flex-end}
+ .hin .logo{display:none}
+ .wgrp{max-width:none}
+ .wrap{max-width:1280px;padding:28px 40px 70px}
+ .pg{font-size:34px;margin:0 0 20px;letter-spacing:.02em}
+ .sec{margin:34px 2px 14px}
+ .card.pad{padding:22px}
+ .hero{padding:30px 32px 36px}.hero h2{font-size:clamp(40px,3.6vw,56px)}
+ .seg,.dash,.dc{gap:14px;margin-bottom:18px}
+ .seg button{padding:16px 0 14px}
+ .tiles{grid-template-columns:repeat(4,1fr);gap:14px}
+ .prs{grid-template-columns:repeat(4,1fr)}
+ .tile{padding:18px}
+ .wks{padding-bottom:16px}
+ #timer{left:268px;right:28px}
+ #toast{left:calc(50% + 124px)}
+ .wpanel{max-width:600px}
+}
+@media(min-width:1400px){.wrap{padding-left:56px;padding-right:56px}}
+@media(min-width:900px) and (max-width:1099px){
+ body{padding-left:216px}nav{width:216px}nav button{padding:12px;letter-spacing:.1em}
+ .wrap{padding:24px 28px 60px}header{padding:12px 28px}.tiles,.prs{grid-template-columns:repeat(3,1fr)}#timer{left:236px}#toast{left:calc(50% + 108px)}
+}
 </style>
 <script>/* FORMA local workspace layer v2 — workspace-aware, synchronous localStorage facade over the unchanged workout engine,
    with an IndexedDB recovery mirror, versioned backups, safety snapshots and rollback. No network, no accounts. */
@@ -676,7 +727,7 @@ const TGROUPS=["Dark & Bold","Deep & Rich","Light & Soft","Classic"];
 function themeTiles(){const L=effLight();return TGROUPS.map(g=>{const ids=TIDS.filter(id=>(THEMES[id].g||"Classic")==g);if(!ids.length)return"";return`<div class="tgh">${g.replace(/&/g,"&amp;")}</div>`+ids.map(id=>{const t=THEMES[id],pal=palette(id,L||!!t.forceLight),sv=Object.entries(pal).filter(([k])=>k[0]!="_"&&k!="scheme").map(([k,v])=>"--"+k.replace("gg","g")+":"+v).join(";"),a=L||t.forceLight?t.l:[pal.bl,pal.rd,pal.vi],on=PREFS.theme==id;return`<button class="tt ${on?"on":""}" data-theme="${id}" style="${sv}" aria-label="${t.n} theme" aria-pressed="${on}"><span class="pvm"><i style="background:${a[0]}"></i><u style="border-left-color:${a[0]}"><s style="background:${a[1]}"></s><s style="background:${a[2]}"></s></u></span><b>${t.n}</b></button>`}).join("")}).join("")}
 applyPrefs();try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if(PREFS.mode=="system")applyPrefs()})}catch(e){}
 </script></head><body>
-<header><div class="hin"><div class="logo"><i id="lg"></i><div><h1>FORMA</h1><small>TRAIN · TRACK · PROGRESS</small></div></div><span id="hs"></span><button id="workspaceBtn" class="chip" type="button" style="max-width:46%;overflow:hidden;text-overflow:ellipsis" aria-label="Switch workspace">☷ Workspace</button></div></header>
+<header><div class="hin"><div class="logo"><i id="lg"></i><div><h1>FORMA</h1><small>TRAIN · TRACK · PROGRESS</small></div></div><div class="wgrp"><button id="workspaceBtn" class="chip" type="button" style="min-width:0;overflow:hidden;text-overflow:ellipsis" aria-label="Switch workspace">☷ Workspace</button><span id="hs"></span></div></div></header>
 <div class="wrap"><div class="wks" id="wk"></div><div id="main"></div></div>
 <div id="timer"><span class="tm" id="tm">0:00</span><span class="lb" id="tl">Rest</span><button data-t="-15">−15</button><button data-t="15">+15</button><button data-t="0">Skip</button><i class="pg2" id="tp"></i></div>
 <nav id="nav"></nav><div id="modal"></div><div id="toast"></div><div id="editor"></div><datalist id="exnames"></datalist>
@@ -745,6 +796,8 @@ const fd=s=>{s=Math.round(s);if(s<60)return s+" s";const m=Math.round(s/60);retu
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?"today":d==1?"yesterday":d+" days ago"};
 const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime()};
 const P={train:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',log:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',plan:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',guide:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5V4.5"/>',data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',ul:'<path d="M12 15V3M7 8l5-5 5 5M4 20h16"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/>',swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',undo:'<path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-3 2-5 5-5 8-1-1-2-2-2-4-2 2-3 4-3 6 0 4 3 7 7 7z"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',minus:'<path d="M5 12h14"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'};
+const NV={home:'<path class="o" fill-rule="evenodd" d="M3 21V8L8 3H21V21Z"/><path class="k" d="M9 21V13H15V21"/>',train:'<path class="o" fill-rule="evenodd" d="M2 10H4V8L6 6H9V10H15V6H18L20 8V10H22V14H20V16L18 18H15V14H9V18H6L4 16V14H2Z"/>',log:'<path class="o" fill-rule="evenodd" d="M3 3H17L21 7V21H7L3 17Z"/><path class="k" d="M8 9H16M8 13H16M8 17H12"/>',stats:'<path class="o" fill-rule="evenodd" d="M3 21V15H9V9H15V3H21V21Z"/>',plan:'<path class="o" fill-rule="evenodd" d="M3 3H21V21H3Z"/><path class="k" d="M9 3V12H21M14 12V21"/>',data:'<path class="o" fill-rule="evenodd" d="M8 3H16L21 8V16L16 21H8L3 16V8ZM9.5 9.5H14.5V14.5H9.5Z"/>',coach:'<path class="o" fill-rule="evenodd" d="M4 3H7V4H19L21 6V12L19 14H7V21H4Z"/><path class="k" d="M11 9H17"/>'};
+const navIc=n=>`<svg class="ic nv" viewBox="0 0 24 24" aria-hidden="true">${NV[n]||""}</svg>`;
 const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`;
 
 /* ---- storage ---- */
@@ -843,8 +896,8 @@ function bk(){const l=A.lastExp,mod=meta.lastMod||0;
  return{c:ch||d>7?"warn":"",t:"Backup "+(d<=0?"today":d+"d ago")+(ch?" · changes":"")}}
 function render(keep){const sc=scrollY;document.body.dataset.tab=tab;
  $("lg").innerHTML=ic("train");
- $("nav").innerHTML=TABS.map(([k,n])=>`<button class="${tab==k?"on":""}" data-tab="${k}" aria-label="${n}">${ic(k)}${n}</button>`).join("");
- const b=bk();$("hs").innerHTML=`<button class="chip ${b.c}" data-tab="data"><i></i>${b.t}</button>`;
+ $("nav").innerHTML=TABS.map(([k,n])=>`<button class="${tab==k?"on":""}" data-tab="${k}" aria-label="${n}">${navIc(k)}${n}</button>`).join("");
+ const b=bk();$("hs").innerHTML=`<button class="bkd ${b.c}" data-tab="data" aria-label="${b.t}" title="${b.t}"><i></i></button>`;
  $("wk").style.display=tab=="train"?"flex":"none";
  $("wk").innerHTML=Array.from({length:12},(_,i)=>{const c=H.filter(s=>s.week==i+1).length;return`<button class="${wk==i+1?"on":""} ${c?"has":""} ${c>=3?"full":""}" data-wk="${i+1}" aria-label="Week ${i+1}">${i+1}</button>`}).join("");
  {const w=$("wk"),a=w.querySelector(".on");if(a&&tab=="train")w.scrollLeft=a.offsetLeft-w.clientWidth/2+a.offsetWidth/2}
@@ -1288,7 +1341,7 @@ function workspaceUI(){const W=FORMA_WORKSPACES,ws=W.registry,cur=W.current,laye
  const card=w=>{const act=w.id===W.active,ed=wsEditing===w.id;
   if(ed)return `<form class="wform" data-wedit="${w.id}"><h3>Edit workspace</h3><label>Name<input name="n" maxlength="48" value="${esc(w.name)}" required></label><label>Avatar</label><div class="wactions" data-grp="av">${wsPick('',WS_AVATARS,w.avatar,'wav')}</div><label>Colour</label><div class="wactions" data-grp="col">${wsPick('',WS_COLORS,w.color,'wcol')}${wsCustom(w.color,'edit')}</div><input type="hidden" name="a" value="${esc(w.avatar)}"><input type="hidden" name="c" value="${esc(w.color)}"><div class="wactions" style="margin-top:10px"><button class="wprimary" type="submit">Save</button><button type="button" data-wcancel="1">Cancel</button></div></form>`;
   return `<div class="witem" style="border-left:4px solid ${esc(w.color)};${act?'background:'+esc(w.color)+'18':''}"><div class="wa" style="background:${esc(w.color)}33">${esc(w.avatar)}</div><div class="wn"><b>${esc(w.name)}</b><small>${act?'● Active · ':''}${wsStats(w.id)}</small></div><div class="wactions">${act?'':`<button data-wswitch="${w.id}">Open</button>`}<button data-wedit="${w.id}">Edit</button><button data-wexport="${w.id}">Export</button>${W.listSnapshots(w.id).length?`<button data-wsnap="${w.id}">Restore points</button>`:''}${ws.length>1?`<button data-wdelete="${w.id}">Delete</button>`:''}</div></div>`};
- panel.innerHTML=`<div class="kick"><span class="live"></span> FORMA · PRIVATE ON THIS DEVICE</div><h2>${first?'Welcome to FORMA':'Workspaces'}</h2>
+ panel.innerHTML=`${cur?'<button id="workspaceClose" class="wx" type="button" aria-label="Close workspace" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>':''}<div class="kick"><span class="live"></span> FORMA · PRIVATE ON THIS DEVICE</div><h2>${first?'Welcome to FORMA':'Workspaces'}</h2>
  ${first?`<p class="meta">One app, many independent training spaces. Each person gets their own workouts, records and settings on this device — <b>no account, email or password</b>, and nothing is sent anywhere. Create yours to begin, or import a backup.</p>`:`<p class="meta">Each workspace keeps its own workouts, records and settings. Switch any time — your data stays separate.</p>`}
  ${ws.length?`<div class="wlist">${ws.map(card).join('')}</div>`:''}
  <form class="wform" id="workspaceCreate"><h3>${first?'Create your first workspace':'Create another workspace'}</h3><label>Workspace name<input id="workspaceName" type="text" maxlength="48" placeholder="e.g. Sam's Training" required></label><label>Avatar</label><div class="wactions" data-grp="cav">${wsPick('',WS_AVATARS,'💪','wcav')}</div><label>Profile colour</label><div class="wactions" data-grp="ccol">${wsPick('',WS_COLORS,'#33aaff','wccol')}${wsCustom('#33aaff','create')}</div><input type="hidden" id="workspaceAvatar" value="💪"><input type="hidden" id="workspaceColor" value="#33aaff"><button class="wprimary" type="submit">Create workspace</button></form>
@@ -1326,7 +1379,7 @@ $('workspacePanel').addEventListener('submit',e=>{e.preventDefault();const W=FOR
  else if(f.dataset.wedit){W.update(f.dataset.wedit,{name:f.n.value,avatar:f.a.value,color:f.c.value});wsEditing='';workspaceUI()}
 }catch(err){wsErr(Error('Could not save. Browser storage may be full or unavailable — export a backup and free some space. ('+err.message+')'))}});
 $('workspacePanel').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const W=FORMA_WORKSPACES;
- if(b.id==='workspaceDone'){$('workspaceLayer').classList.remove('show');workspaceForced=false}
+ if(b.id==='workspaceDone'||b.id==='workspaceClose'){$('workspaceLayer').classList.remove('show');workspaceForced=false}
  if(b.id==='workspaceImportBtn'){$('workspaceImport').click()}
  if(b.id==='workspaceRestoreAll'){$('workspaceImport').click()}
  if(b.id==='workspaceExportAll'){const r=await wsSave(W.exportAll(),'forma-all-workspaces-'+new Date().toISOString().slice(0,10)+'.json','FORMA full backup');if(r!=='cancelled')toast('Full backup '+(r==='shared'?'ready to share.':'saved to your downloads.'),'ok')}});
