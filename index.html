@@ -987,14 +987,14 @@ function clearActive(w,d){const pre=w+"-"+d+"-",k=w+"-"+d;
 async function finish(){
  if(busy)return;busy=true;
  try{const s=build();if(!s){toast("Log at least one set before finishing.","err");return}
-  if(!await ask("Record this session?",`<p>${NAMES[day]} · Week ${wk} (${s.phase})</p><p>${s.setsDone}/${s.setsPlanned} sets complete (${s.pct}%)${s.volume!=null?" · volume "+fmt(s.volume)+" kg":""}${s.dur?" · "+fd(s.dur):""}.</p><p class="meta">It becomes a history entry (you can still correct it later from the Log) and this checklist is cleared for next time.</p>`,"Record session"))return;
+  if(!await ask("Record this session?",`<p>${s.program?esc(s.program.dayName):NAMES[day]} · Week ${wk} (${s.phase})</p><p>${s.setsDone}/${s.setsPlanned} sets complete (${s.pct}%)${s.volume!=null?" · volume "+fmt(s.volume)+" kg":""}${s.dur?" · "+fd(s.dur):""}.</p><p class="meta">It becomes a history entry (you can still correct it later from the Log) and this checklist is cleared for next time.</p>`,"Record session"))return;
   s.ts=Date.now();s.id="s"+s.ts.toString(36)+Math.random().toString(36).slice(2,6);
   if(H.some(x=>x.day==s.day&&x.week==s.week&&Math.abs(x.ts-s.ts)<30000)){toast("This session was just saved.");return}
   snap("Before recording a session");
   H.push(s);if(!saveH()){H.pop();return}
   const w=wk,d=day;clearActive(w,d);saveA();render();
   const pr=prData().flags,np=[];s.ex.forEach((e,ei)=>{const f=pr[s.id+"|"+ei]||{};if(Object.keys(f).length){const k=Object.keys(f).map(Number).sort((a,b)=>a-b)[0];np.push(`${esc(e.name)} — ${e.sets[k].w} kg × ${e.sets[k].r}`)}});
-  setTimeout(()=>burst(document.querySelector("#modal .wi"),18),180);await ask("Mission complete",`<div class="win c-${s.day}"><div class="wi">${ic("check")}</div><p class="wk">${cap(s.day)} · Week ${s.week} · ${s.pct}% · saved to your log</p><div class="wst"><span><b>${s.setsDone}</b>sets</span><span><b>${s.volume!=null?fmt(s.volume):"—"}</b>kg</span><span><b>${s.dur?fd(s.dur):"—"}</b>time</span></div></div>${np.length?`<p style="color:var(--am)"><b>${ic("trophy")} New personal records</b></p><ul style="margin:4px 0;padding-left:18px">${np.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`,"Back to base",null);
+  setTimeout(()=>burst(document.querySelector("#modal .wi"),18),180);await ask("Mission complete",`<div class="win c-${s.day}"><div class="wi">${ic("check")}</div><p class="wk">${s.program?esc(s.program.dayName):cap(s.day)} · Week ${s.week} · ${s.pct}% · saved to your log</p><div class="wst"><span><b>${s.setsDone}</b>sets</span><span><b>${s.volume!=null?fmt(s.volume):"—"}</b>kg</span><span><b>${s.dur?fd(s.dur):"—"}</b>time</span></div></div>${np.length?`<p style="color:var(--am)"><b>${ic("trophy")} New personal records</b></p><ul style="margin:4px 0;padding-left:18px">${np.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`,"Back to base",null);
  }finally{busy=false}}
 
 /* ---- LOG ---- */
@@ -1097,7 +1097,7 @@ function home(){
  const cp=(()=>{try{return F().getActive()}catch(e){return null}})(),aw=(()=>{try{return F().activeWorkout()}catch(e){return null}})(),useC=!!cp&&!(prog&&!aw);
  const wkN=Math.min(3,H.filter(s=>s.ts>=mon(Date.now())).length);let sk=0;for(let i=0;i<52;i++){const a=mon(Date.now())-i*7*864e5;if(H.some(s=>s.ts>=a&&s.ts<a+7*864e5))sk++;else if(i>0)break}
 const mo=mon(Date.now()),LT=["M","T","W","T","F","S","S"];
- const strip=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mo+i*864e5),dow=d.getDay(),se=H.find(x=>new Date(x.ts).toDateString()==d.toDateString()),sc=SCHED[dow],k=se?se.day:sc,cl=`wd ${k?"c-"+k:""} ${se?"done":sc?"sch":""} ${d.toDateString()==now.toDateString()?"today":""}`,cu=se&&se.program,inn=`<small>${LT[i]}</small><b>${d.getDate()}</b><em${cu?' style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%"':""}>${cu?esc(se.program.dayName):k?cap(k):""}</em>`;return se?`<button class="${cl}" data-golog="${esc(se.id)}" aria-label="${cu?esc(se.program.dayName):cap(k)} session ${d.toDateString()}">${inn}</button>`:`<div class="${cl}">${inn}</div>`}).join("");
+ const strip=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mo+i*864e5),dow=d.getDay(),se=H.find(x=>new Date(x.ts).toDateString()==d.toDateString()),sc=useC?undefined:SCHED[dow],k=se?se.day:sc,cl=`wd ${k?"c-"+k:""} ${se?"done":sc?"sch":""} ${d.toDateString()==now.toDateString()?"today":""}`,cu=se&&se.program,inn=`<small>${LT[i]}</small><b>${d.getDate()}</b><em${cu?' style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%"':""}>${cu?esc(se.program.dayName):k?cap(k):""}</em>`;return se?`<button class="${cl}" data-golog="${esc(se.id)}" aria-label="${cu?esc(se.program.dayName):cap(k)} session ${d.toDateString()}">${inn}</button>`:`<div class="${cl}">${inn}</div>`}).join("");
  let h1=`<section class="hh" data-n="${String(now.getDate()).padStart(2,"0")}"><div class="kick">${DOW[now.getDay()]} · ${now.toLocaleDateString([],{day:"numeric",month:"long"})}</div><h2${nm?' class="has"':""}><span class="gt">${greet}</span>${nm?`<span class="nm">${esc(nm)}</span>`:""}</h2><p>${q}</p></section><div class="wkstrip" aria-label="This week">${strip}</div><div class="wkmeta"><span><b>${wkN}</b>/3 sessions this week</span><span>${sk>1?sk+"-week streak":""}</span></div>`;
  const tc=(d,title,kick)=>{const L=slots(w,d),st=wstat(w,d);return`<section class="card today c-${d}" data-g="${cap(d)}"><div class="tbig"><b>${st.t}</b><span>sets</span></div><div class="kick">${kick}</div><h2>${title}</h2><div class="meta">Week ${w} · ${p[0]} · ${L.length} exercises · ${st.t} sets planned</div><div class="xl">${L.map(x=>`<div><b style="font-weight:600;font-family:Inter">${esc(x.name)}</b><span>${x.planned} × ${esc(x.rng)}</span></div>`).join("")}</div>`};
  if(useC){const ds=(()=>{try{return F().trainingDays(cp.id)}catch(e){return[]}})(),n1=(n,w)=>n+" "+w+(n==1?"":"s"),nx=ds.reduce((a,d)=>a+(d.exerciseCount||0),0);
@@ -1743,15 +1743,36 @@ function mineV(){try{const p=MP.view=="edit"?F().get(MP.pid):null;if(MP.view=="e
 /* ---- Program screen integration: wrap planV, keep the 3 existing sub-tabs and their code untouched ---- */
 const tabBtn=`<button class="${"%on%"}" data-ps="mine">My programs</button>`;
 const _pv=planV;
+/* Overview and Weeks & days follow the active program, resolved by id from the same store as My programs (read fresh on every render). */
+let pcd=null;/* UI-only: selected day id; an id not in the active program falls back to its first day */
+const subT=()=>`<h2 class="pg">Program</h2><div class="subt s4">${[["overview","Overview"],["days","Weeks & days"],["guide","Guide"],["mine","My programs"]].map(([k,n])=>`<button class="${ps==k?"on":""}" data-ps="${k}">${n}</button>`).join("")}</div>`;
+const dayMeta=d=>d.type=="rest"?"Rest day":pl(d.exercises.length,"exercise");
+const secs=r=>r>=120?Math.round(r/6)/10+" min":r+" s";
+function progOverV(p){const h=_pv(),a=h.indexOf('<div class="box"><h2>Personal records (manual)'),b=h.indexOf('<div class="box"><h2>Weekly schedule');
+ return`<h3 class="sec">${esc(p.name)}</h3>${p.days.length?`<div class="dc">${p.days.map((d,i)=>`<button class="c-pull" data-pcd="${esc(d.id)}" data-ps="days">${ic("train")}<b>${esc(d.name)}</b><span>Day ${i+1} · ${dayMeta(d)}</span></button>`).join("")}</div>`:'<p class="note">This program has no days yet. Add some in My programs.</p>'}${a>=0&&b>a?h.slice(a,b):""}`}
+function progDaysV(p){pw=pw||A.wk;const d=p.days.find(x=>x.id===pcd)||p.days[0];
+ let h=`<h3 class="sec">${esc(p.name)}</h3><div class="wks" style="display:flex">${Array.from({length:12},(_,i)=>`<button class="${pw==i+1?"on":""} ${A.wk==i+1?"has":""}" data-pwk="${i+1}" data-keep="1" aria-label="Week ${i+1}">${i+1}</button>`).join("")}</div>`;
+ if(!d)return h+'<p class="note">This program has no days yet. Add some in My programs.</p>';
+ h+=`<div class="c-pull"><div class="seg cpv-days">${p.days.map(x=>`<button class="${x===d?"on":""}${x.exercises.length?"":" cpv-e"}" data-pcd="${esc(x.id)}"><span class="dn">${esc(x.name)}</span><small>${dayMeta(x)}</small></button>`).join("")}</div></div><div class="ph ${pw==A.wk?"cur":""}"><b>Week ${pw}${pw==A.wk?" · current":""} · ${esc(d.name)}</b></div>`;
+ if(d.type=="rest")return h+'<div class="card pad"><b>Rest day</b><p class="meta">No workout scheduled.</p></div>';
+ if(!d.exercises.length)return h+'<p class="note">This day has no exercises yet. Add some in My programs.</p>';
+ return h+`<div class="card pad c-pull">${d.exercises.map((e,i)=>`<div class="pd" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0"><div style="min-width:0"><b>${i+1}. ${esc(e.name)}</b>${e.notes?`<div class="meta" style="white-space:pre-wrap">${esc(e.notes)}</div>`:""}</div><div style="text-align:right;white-space:nowrap"><b style="color:var(--ac)">${e.sets} × ${e.repMin==e.repMax?e.repMin:e.repMin+"–"+e.repMax}</b><div class="meta">${e.targetWeight!=null?e.targetWeight+" kg · ":""}rest ${secs(e.restSec)}</div></div></div>`).join("")}</div><button class="cta c-pull" style="margin-top:12px" data-mp="pgo" data-mpp="${esc(p.id)}" data-mpd="${esc(d.id)}">${ic("train")} OPEN WEEK ${pw} IN WORKOUT</button>`}
+/* load the shown day for the shown week; if it is already the live workout, just return to it */
+async function openDay(pid,did){const aw=F().activeWorkout();
+ if(aw&&aw.programId===pid&&aw.dayId===did&&aw.wk==pw){wk=A.wk=aw.wk;day=A.day=aw.day;saveA(1);tab="train";render();return}
+ const old=wk;wk=A.wk=pw;cdSel=did;const r=await startWorkout(pid,did);if(!r.ok){wk=A.wk=old;render(true)}}
 planV=function(){
- if(ps!=="mine")return _pv().replace('<div class="subt">','<div class="subt s4">').replace('data-ps="guide">Guide</button>','data-ps="guide">Guide</button>'+tabBtn.replace("%on%",""));
- return`<h2 class="pg">Program</h2><div class="subt s4">${[["overview","Overview"],["days","Weeks & days"],["guide","Guide"],["mine","My programs"]].map(([k,n])=>`<button class="${ps==k?"on":""}" data-ps="${k}">${n}</button>`).join("")}</div>`+mineV()};
+ if(ps==="mine")return subT()+mineV();
+ const p=ps==="guide"?null:F().getActive();
+ if(p)return subT()+(ps==="days"?progDaysV(p):progOverV(p));
+ return _pv().replace('<div class="subt">','<div class="subt s4">').replace('data-ps="guide">Guide</button>','data-ps="guide">Guide</button>'+tabBtn.replace("%on%",""))};
 /* ---- actions ---- */
 const done=(msg)=>{render(true);msg&&toast(msg,"ok")};
 async function act(D){const a=D.mp,f=F(),pid=D.mpp||MP.pid,get=()=>f.get(pid),dayOf=()=>{const p=get(),d=p&&p.days.find(x=>x.id==D.mpd);if(!d)throw Error("Day not found.");return[p,d]},exOf=()=>{const[p,d]=dayOf(),e=d.exercises.find(x=>x.id==D.mpx);if(!e)throw Error("Exercise not found.");return[p,d,e]};
  try{switch(a){
  case"new":{if(await IO.mdl("New program",progForm({}),"Create",g=>{const p=f.create({name:g("name"),description:g("description"),progression:g("progression")||"double"});MP.pid=p.id;MP.view="edit"}))done("Program created. Add your first day.");break}
  case"start":await startWorkout(pid,D.mpd);break;
+ case"pgo":await openDay(pid,D.mpd);break;
  case"openprog":{tab="plan";ps="mine";MP.view="list";MP.pid=null;render();break}
  case"builtin":{f.setActive(null);done("Built-in Push/Pull/Legs routine is active again. Your custom programs are kept.");break}
  case"edit":MP.view="edit";MP.pid=pid;render();break;
@@ -1805,7 +1826,7 @@ function trainCard(){try{const f=F(),pr=f.getActive();if(!pr)return"";const aw=f
 /* Task 2B.1: with a custom program active it is the only routine shown: the built-in Pull/Push/Legs selector is hidden, and the built-in workout body only appears while a workout is running; Task 2D.1: its built-in stats strip, day selector and phase note are stripped too */
 const _tr=train;train=function(){const c=trainCard();if(!c)return _tr();let live=true;try{live=!!(F().activeWorkout()||F().hasWorkoutInProgress())}catch(e){}
  return live?c+_tr().replace(/<div class="dash">(?:<div>[\s\S]*?<\/div>\s*){3}<\/div>/,"").replace(/<div class="seg">[\s\S]*?<\/div>/,"").replace(/<p class="note"><b>[^<]*<\/b>[\s\S]*?<\/p>/,""):c};
-document.addEventListener("click",e=>{const cs=e.target.closest&&e.target.closest("[data-csel]");if(cs&&!cs.closest("#modal")){cdSel=cs.dataset.csel;try{render(true)}catch(_){}return}const b=e.target.closest&&e.target.closest("[data-mp]");if(!b||b.closest("#modal"))return;act(b.dataset)});
+document.addEventListener("click",e=>{const cs=e.target.closest&&e.target.closest("[data-csel]");const pc=e.target.closest&&e.target.closest("[data-pcd]");if(pc){pcd=pc.dataset.pcd;try{render(true)}catch(_){}return}if(cs&&!cs.closest("#modal")){cdSel=cs.dataset.csel;try{render(true)}catch(_){}return}const b=e.target.closest&&e.target.closest("[data-mp]");if(!b||b.closest("#modal"))return;act(b.dataset)});
 try{const st=document.createElement("style");st.textContent=".subt.s4 button{font-size:12px;letter-spacing:0;min-width:0;padding:0 2px;flex:1 1 auto;white-space:nowrap}.mb textarea{min-height:64px}.ib:disabled{opacity:.3;cursor:default}";document.head.append(st)}catch(e){}
 window.FORMA_PROGRAM_UI={state:MP,io:IO,act,start:startWorkout,trainCard,html:mineV,delHtml,pickList,pickChips,libMatches};
 })();
