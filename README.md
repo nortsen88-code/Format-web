@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/forma-logo.png" alt="FORMA logo" width="180">
+<img src="forma-logo.png" alt="FORMA logo" width="180">
 
 # FORMA
 ### Train. Track. Progress.
