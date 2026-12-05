@@ -572,7 +572,7 @@ nav button.on .ic.nv .o{fill:currentColor}nav button.on .ic.nv .k{stroke:var(--b
 /* Task 2D: custom-program presentation (reuses .today/.hero/.xl/.cta/.seg/.ex; all rules scoped, built-in unchanged) */
 .today.cpv h2{font-size:clamp(23px,6.9vw,38px);line-height:.95;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-inline-end:84px}
 .today.cpv .tbig b{font-size:60px}.today.cpv .kick,.today.cpv .meta{padding-inline-end:84px;overflow-wrap:anywhere}
-.today.cpv .xl{margin:14px 0 18px}.today.cpv .xl b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.today.cpv .xl span{flex:none}
+.today.cpv .xl{margin:14px 0 18px}
 .today.cpv .xl .cpv-e{opacity:.6}.today.cpv .xl .cpv-e span{font-weight:600;font-size:12px;letter-spacing:.04em}
 .today.cpv-hd{margin:0 0 12px;padding-bottom:26px}.today.cpv-hd h2{margin:10px 0 8px}
 .cpv-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:12px}
@@ -972,8 +972,6 @@ th{font:700 10px Inter;letter-spacing:var(--track-label);text-transform:uppercas
 .dbd .today h2{font-size:clamp(30px,8.6vw,42px);line-height:.88;font-weight:900;max-width:75%;margin-top:6px}
 .dbd .today .kick{font-weight:800;letter-spacing:.22em}
 .dbd .today .xl{counter-reset:xl;margin-top:12px;border-top:3px solid color-mix(in srgb,var(--onac) 70%,transparent)}
-.dbd .today .xl>div{counter-increment:xl;position:relative;padding-inline-start:36px}
-.dbd .today .xl>div::before{content:counter(xl,decimal-leading-zero);position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);font:italic 900 22px/1 var(--disp);opacity:.55}
 .dbd .today .cta{margin-top:18px;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);font-weight:900;letter-spacing:.1em;text-transform:uppercase}
 .dbd .sec{display:flex;align-items:center;gap:12px;font:italic 900 22px/1 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--tx)}
 .dbd .sec::after{content:"";flex:1;height:3px;background:var(--ln2);transform:skewX(-30deg)}
@@ -1537,7 +1535,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
  .dbd .d-vol,.dbd .d-pr{grid-column:auto;grid-row:auto}
  .dbd .d-wk{margin-top:0}
  .dbd .d-wall .sec{position:static;width:auto;height:auto;overflow:visible;clip:auto;margin:var(--sp-6) 0 var(--sp-4)}
- .dbd .d-today .today{padding:30px 28px 34px;margin-bottom:0}
+ .dbd .d-today .today{padding:30px 28px 34px;margin-bottom:0;--tp:28px}
  .dbd .wc{min-height:0}.dbd .vcard{min-height:0}
 }
 
@@ -1801,15 +1799,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 /* ---- page titles + section heads ---- */
 .pg-coach,.pg-set{font:800 clamp(36px,10.5vw,54px)/.9 var(--f-disp);font-style:normal;text-transform:uppercase;letter-spacing:var(--track-head);text-shadow:none;margin:var(--sp-2) 0 var(--sp-5);padding-bottom:var(--sp-3);border-bottom:2px solid var(--tx)}
-.pg-coach~.sec,.pg-set~.sec{position:relative;display:block;margin:var(--sp-6) 0 var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--rule-strong);font:800 20px/1.05 var(--f-disp);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--tx)}
-.pg-coach~.sec::before,.pg-set~.sec::before{position:absolute;inset-block-start:-1px;inset-inline-start:0;width:32px;height:3px;background:var(--sx,var(--brand))}
-.pg-coach~.sec::after,.pg-set~.sec::after{display:none}
+.pg-coach,.pg-set{counter-reset:csec}
+.pg-coach~.sec,.pg-set~.sec{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-6) 0 var(--sp-3);font:800 20px/1.05 var(--f-disp);font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--tx)}
+.pg-coach~.sec::before,.pg-set~.sec::before{counter-increment:csec;content:counter(csec,decimal-leading-zero);position:static;width:auto;height:auto;background:none;flex:none;font:800 13px/1 var(--f-disp);letter-spacing:.12em;color:var(--brand)}
 /* ---- open sections instead of boxed cards ---- */
 .pg-coach~.card.pad:not(.nx),.pg-set~.card.pad,.pg-set~details.card{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;clip-path:none;padding:var(--sp-4) 0}
 .pg-coach~.sec+.card.pad:not(.nx),.pg-set~.sec+.card.pad,.pg-set~.sec+details.card,.pg-set+.card.pad{border-top:0;padding-top:0}
 .pg-coach~.card.pad>h3:first-child,.pg-set~.card.pad>h3:first-child{font:800 20px/1.05 var(--f-disp);font-style:normal;letter-spacing:.05em;text-transform:uppercase;margin:0 0 var(--sp-3)}
 .pg-coach~.card.pad.nx{background:var(--tint);border:0;border-inline-start:3px solid var(--gc,var(--sx));border-radius:0;clip-path:none;padding:var(--sp-4)}
 .pg-coach~.card.chero{border-inline-start:0;--cut:14px}
+.pg-coach~.card.chero .meta,.pg-coach~.card.chero p{color:color-mix(in srgb,var(--onvi) 88%,transparent)}
 .pg-coach~.card.chero b{font-style:normal;font-weight:800;font-size:22px;text-shadow:none}
 .pg-coach~.card.chero .cn{font-style:normal;font-weight:800;font-size:64px;text-shadow:none}
 .pg-coach~.tiles .tile{border-top:1px solid var(--rule-strong);padding:var(--sp-3) var(--sp-1) var(--sp-4)}
@@ -1819,7 +1818,7 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .pg-coach~.lx,.pg-coach~.card .lx{background:none;border:0;border-top:1px solid var(--rule);border-inline-start:3px solid var(--gc);border-radius:0;clip-path:none;margin-top:0}
 /* ---- tabs (underline, same grammar as Stats) ---- */
 .pg-coach+.subt,.pg-set~details .subt{gap:0;margin-bottom:var(--sp-4);border-bottom:1px solid var(--rule)}
-.pg-coach+.subt button,.pg-set~details .subt button{height:auto;min-height:44px;padding:10px 0 9px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;clip-path:none;box-shadow:none;color:var(--mu);font:800 clamp(16px,4.8vw,21px)/1 var(--f-disp);font-style:normal;letter-spacing:.05em;text-transform:uppercase}
+.pg-coach+.subt button,.pg-set~details .subt button{height:auto;min-height:44px;padding:10px 0 9px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;clip-path:none;box-shadow:none;color:var(--mu);font:800 clamp(13px,4vw,19px)/1 var(--f-disp);font-style:normal;letter-spacing:.03em;text-transform:uppercase}
 .pg-coach+.subt button.on,.pg-set~details .subt button.on{background:none;color:var(--tx);border-bottom-color:var(--sx,var(--brand));box-shadow:none}
 /* ---- rows, controls ---- */
 .pg-coach~.card .st,.pg-set~.card .st{padding:var(--sp-2) 0;border-bottom:1px solid var(--rule)}
@@ -1894,6 +1893,562 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
  nav button:not(.on):hover{background:var(--hov);color:var(--tx);border-inline-start-color:transparent}
  nav button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;box-shadow:none}
 }
+
+/* ===== VISUAL DETAIL PASS: running head, measured rules, section numbering, chart annotation (details only; no new components) ===== */
+/* macro: tabular figures wherever a statistic is set */
+.tile b,.dash b,.vh b,.chero .cn,#timer .tm,.chs text{font-variant-numeric:tabular-nums lining-nums}
+/* micro: running head (screen no. and date) on a measured ruler */
+#folio{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);margin:0 2px var(--sp-5);padding-bottom:10px;font:700 10px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap;background:repeating-linear-gradient(90deg,var(--rule-ink) 0 1px,transparent 1px 40px) 0 100%/100% 9px no-repeat,repeating-linear-gradient(90deg,var(--rule-ink) 0 1px,transparent 1px 8px) 0 100%/100% 5px no-repeat,linear-gradient(var(--rule-strong),var(--rule-strong)) 0 100%/100% 1px no-repeat}
+#folio span:first-child{color:var(--tx);font:800 13px/1 var(--f-disp);letter-spacing:.3em}
+#folio span:nth-child(2){color:var(--brand)}
+#folio span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[lang=ar] #folio span:last-child{letter-spacing:0;text-transform:none}
+body[data-tab=home] #folio span:last-child{visibility:hidden}
+/* meso: section rules end in a measuring scale; numbered sections alternate sides for rhythm */
+.dbd .sec::after,.tiles.t1~.sec::after,.pg-coach~.sec::after,.pg-set~.sec::after{content:"";display:block;flex:1;height:8px;transform:none;background:repeating-linear-gradient(90deg,var(--rule-ink) 0 1px,transparent 1px 6px) 100% 100%/42px 6px no-repeat,linear-gradient(var(--rule-strong),var(--rule-strong)) 0 100%/100% 1px no-repeat}
+.tiles.t1~.sec:nth-of-type(even),.pg-coach~.sec:nth-of-type(even),.pg-set~.sec:nth-of-type(even){flex-direction:row-reverse}
+/* print detail: registration cross on headline figures, marginalia on notes */
+.tiles.t1 .tile{position:relative}
+.tiles.t1 .tile::after{content:"+";position:absolute;inset-block-start:8px;inset-inline-end:2px;font:400 13px/1 Inter;color:var(--rule-ink)}
+.tiles.t1 .tile:first-child::after{color:color-mix(in srgb,var(--onbrand) 60%,transparent)}
+#main .note{padding-inline-start:var(--sp-3);border-inline-start:1px solid var(--rule-strong);font-size:12px}
+/* charts: dotted gauges, hairline baseline, small tracked axis labels, emphasised current point */
+.chs .gl{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:1 4}
+.chs .gl.base{stroke:var(--rule-ink);stroke-width:1;stroke-dasharray:none}
+.chs text{font:600 10px Inter;letter-spacing:.08em;text-transform:uppercase}
+.chs .xl.cur{fill:var(--tx);font-weight:800}
+.chs .vl{font:800 13px var(--f-disp);letter-spacing:.04em}.chs .vl.cur{font-size:19px}
+/* macro: closing colophon so each screen ends on a mark */
+#main::after{content:"FORMA";display:block;margin:var(--sp-7) 0 0;padding-top:var(--sp-3);border-top:1px solid var(--rule);text-align:center;text-indent:.6em;font:800 11px/1 var(--f-disp);letter-spacing:.6em;color:var(--rule-ink)}
+
+/* ===== ATHLETIC EDITORIAL 2.0 — TASK 1: VISUAL IDENTITY & DESIGN SYSTEM (appended last; tokens + shared components only) =====
+   Premium sports publication x technical performance journal x graphic-novel print.
+   Rules: colour comes only from existing theme tokens (--tx --bg --sf* --brand --rd --bl --vi --gn --am --dgr); no colour gradients, glass, blur or glow.
+   Structure comes from type scale, rules, ticks, tone and one print texture. Accent in context = var(--sx, var(--ac)).
+   Namespaces: disp- display · i- information · m- micro · gx- graphic vocabulary · tx- texture · cmp- composition · surf- surface · sig- colour role · ink- text tone
+   Legacy utilities (.t-display .t-headline .t-label .rule-* .surf-flat/-tint/-ink/-line/-cut) are kept and remain valid. */
+:root{
+/* colour roles: tone ladders + signals (all aliases of existing theme tokens) */
+--ink-1:var(--tx);--ink-2:var(--dim);--ink-3:var(--mu);--ink-4:var(--rule-ink);
+--paper-1:var(--bg);--paper-2:var(--sf);--paper-3:var(--sf2);--paper-4:var(--sf3);
+--sig-record:var(--am);--sig-ok:var(--gn);--sig-alert:var(--dgr);--sig-effort:var(--rd);--sig-volume:var(--vi);--sig-data:var(--bl);
+--wash:color-mix(in srgb,var(--tx) 5%,var(--bg));
+/* type: display / information / micro */
+--f-num:var(--f-disp);
+--fs-mega:clamp(76px,24vw,152px);--fs-numxl:clamp(64px,19vw,120px);--fs-num:clamp(34px,9vw,52px);--fs-num-s:22px;
+--fs-micro:10px;--fs-annot:11px;--lh-mega:.8;
+--track-micro:.22em;--track-annot:.12em;--track-num:-.02em;
+/* graphic constants */
+--gx-hair:1px;--gx-heavy:3px;--gx-bar:6px;--gx-mark:6px;
+/* print masks: shapes only (alpha); colour is supplied by the element, so every theme keeps working */
+--mask-dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='3' cy='3' r='1.15'/%3E%3C/svg%3E");
+--mask-dot-coarse:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Ccircle cx='5' cy='5' r='2.1'/%3E%3C/svg%3E");
+--mask-grid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='.8'/%3E%3C/svg%3E");
+--mask-hatch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M0 7L7 0M-1 1L1 -1M6 8L8 6' stroke='black' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+--mask-ticks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='8'%3E%3Crect y='7' width='6' height='1'/%3E%3Crect y='3' width='1' height='5'/%3E%3C/svg%3E");
+--mask-ticks-major:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='10'%3E%3Crect y='9' width='30' height='1'/%3E%3Crect width='1' height='10'/%3E%3Crect x='6' y='5' width='1' height='5'/%3E%3Crect x='12' y='5' width='1' height='5'/%3E%3Crect x='18' y='5' width='1' height='5'/%3E%3Crect x='24' y='5' width='1' height='5'/%3E%3C/svg%3E");
+--mask-seg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Crect width='9' height='6'/%3E%3C/svg%3E");
+}
+
+/* ---------- 1 · TYPE: DISPLAY ---------- */
+.disp-mega{font:900 var(--fs-mega)/var(--lh-mega) var(--f-disp);letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.disp-head{font:800 var(--fs-h1)/.88 var(--f-disp);letter-spacing:var(--track-head);text-transform:uppercase;margin:0}
+.disp-sub{font:800 var(--fs-h2)/.92 var(--f-disp);letter-spacing:var(--track-head);text-transform:uppercase;margin:0}
+.disp-num{font:800 var(--fs-numxl)/.82 var(--f-num);letter-spacing:var(--track-num);font-variant-numeric:tabular-nums lining-nums}
+.disp-num.md{font-size:var(--fs-num);line-height:.9}
+.disp-mega em,.disp-head em,.disp-sub em,.disp-num em,.disp-ital{font-style:italic;font-weight:900}   /* selective italic emphasis: one word per headline */
+.disp-mega em.hl,.disp-head em.hl,.disp-sub em.hl{color:var(--sx,var(--ac))}
+.disp-outline{color:transparent;-webkit-text-stroke:1.5px var(--tx);paint-order:stroke fill}
+@supports not (-webkit-text-stroke:1px #000){.disp-outline{color:var(--tx)}}
+.disp-ghost{position:relative;isolation:isolate;overflow:hidden}        /* layered type: oversized figure behind content; use on non-interactive containers */
+.disp-ghost::before{content:attr(data-ghost);position:absolute;z-index:-1;inset-block-start:-.1em;inset-inline-start:-.04em;font:900 clamp(120px,40vw,240px)/.72 var(--f-disp);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;pointer-events:none;color:color-mix(in srgb,var(--tx) 6%,transparent)}
+.disp-ghost.end::before{inset-inline-start:auto;inset-inline-end:-.04em}
+.disp-num .u,.i-num .u{font:700 .26em/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-inline-start:.4em}
+
+/* ---------- 1 · TYPE: INFORMATION ---------- */
+.i-head{display:flex;align-items:baseline;gap:var(--sp-3);font:800 var(--fs-h3)/1.05 var(--f-disp);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.i-head::after{content:"";flex:1;align-self:center;height:1px;background:var(--rule-strong)}
+.i-title{font:700 20px/1.12 var(--f-disp);letter-spacing:.015em;margin:0}         /* exercise + component titles: sentence case, readable */
+.i-num{font:700 var(--fs-num-s)/1 var(--f-num);letter-spacing:.01em;font-variant-numeric:tabular-nums lining-nums}
+.i-num.lead{font-size:34px;font-weight:800}.i-num.dim{color:var(--ink-3)}
+.i-body{font:400 15px/var(--lh-body) var(--f-body);color:var(--ink-2);max-width:var(--measure)}
+
+/* ---------- 1 · TYPE: MICRO ---------- */
+.m-label{font:700 var(--fs-micro)/1.2 var(--f-body);letter-spacing:var(--track-micro);text-transform:uppercase;color:var(--ink-3)}
+.m-meta{font:600 var(--fs-annot)/1.3 var(--f-body);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.m-id{font:800 12px/1 var(--f-disp);letter-spacing:.3em;text-transform:uppercase;color:var(--sx,var(--ac))}     /* editorial section identifier */
+.m-stamp{display:inline-flex;flex-wrap:wrap;font:700 var(--fs-micro)/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.m-stamp>*+*::before{content:"/";margin-inline:.8em;color:var(--ink-4)}                                         /* date / time / place */
+.m-note{font:500 var(--fs-annot)/1.5 var(--f-body);letter-spacing:.03em;color:var(--ink-3);padding-inline-start:var(--sp-3);border-inline-start:1px solid var(--rule-strong);max-width:var(--measure)}
+.m-desc{font:500 12px/1.4 var(--f-body);letter-spacing:.01em;color:var(--ink-3)}
+.ink-1{color:var(--ink-1)}.ink-2{color:var(--ink-2)}.ink-3{color:var(--ink-3)}.ink-4{color:var(--ink-4)}
+
+/* ---------- 2 · GRAPHIC VOCABULARY ---------- */
+/* editorial numbering: [data-n] or auto counter (.gx-count resets, .gx-auto counts) */
+.gx-no{display:inline-block;font:italic 800 var(--gx-no-size,28px)/.85 var(--f-disp);letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;color:var(--sx,var(--ac))}
+.gx-no[data-n]::before{content:attr(data-n)}
+.gx-no.out{color:transparent;-webkit-text-stroke:1px var(--sx,var(--ac))}
+.gx-count{counter-reset:gx}
+.gx-auto::before{counter-increment:gx;content:counter(gx,decimal-leading-zero)}
+/* markers */
+.gx-mark{display:inline-block;flex:none;width:var(--gx-mark);height:var(--gx-mark);background:var(--sx,var(--ac))}
+.gx-mark.o{background:none;border:1px solid var(--sx,var(--ac))}
+.gx-mark.tri{clip-path:polygon(0 0,100% 50%,0 100%)}
+html[dir=rtl] .gx-mark.tri{transform:scaleX(-1)}
+.gx-reg{position:relative;display:inline-block;flex:none;width:11px;height:11px;color:var(--ink-4)}                 /* registration cross */
+.gx-reg::before,.gx-reg::after{content:"";position:absolute;background:currentColor}
+.gx-reg::before{inset-inline:0;top:50%;height:1px}.gx-reg::after{inset-block:0;left:50%;width:1px}
+/* technical annotation: leader line + tracked caption */
+.gx-annot{display:inline-flex;align-items:center;gap:8px;font:700 var(--fs-micro)/1 var(--f-body);letter-spacing:var(--track-annot);text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.gx-annot::before{content:"";flex:none;width:18px;height:1px;background:var(--ink-4)}
+.gx-annot.lead::before{width:36px}
+.gx-annot.pin::before{width:5px;height:5px;background:var(--sx,var(--ac))}
+/* fine measurement line: baseline + ticks (major = every fifth) */
+.gx-ruler{display:block;height:8px;background:var(--ink-4);-webkit-mask:var(--mask-ticks) 0 100%/6px 8px repeat-x;mask:var(--mask-ticks) 0 100%/6px 8px repeat-x}
+.gx-ruler.major{height:10px;-webkit-mask:var(--mask-ticks-major) 0 100%/30px 10px repeat-x;mask:var(--mask-ticks-major) 0 100%/30px 10px repeat-x}
+.gx-ruler.acc{background:var(--sx,var(--ac))}
+/* small indexing system: numerals on overlines; selected = heavy accent bar */
+.gx-index{display:inline-flex;font:700 var(--fs-micro)/1 var(--f-body);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.gx-index>*{padding:6px 10px 0;border-top:1px solid var(--rule-strong)}
+.gx-index>.on{color:var(--tx);padding-top:4px;border-top:var(--gx-heavy) solid var(--sx,var(--ac))}
+/* numbered divider: <div class="gx-div" data-no="02"><span>Title</span><small>meta</small></div> */
+.gx-div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;column-gap:var(--sp-3);margin:var(--sp-6) 0 var(--sp-4);padding-bottom:6px;border-bottom:1px solid var(--rule-strong)}
+.gx-div::before{content:attr(data-no);font:italic 800 34px/.8 var(--f-disp);font-variant-numeric:tabular-nums;color:var(--sx,var(--ac))}
+.gx-div:not([data-no]){grid-template-columns:minmax(0,1fr) auto}.gx-div:not([data-no])::before{content:none}
+.gx-div>:first-child{font:800 var(--fs-h3)/1 var(--f-disp);letter-spacing:.06em;text-transform:uppercase}
+.gx-div>:last-child:not(:first-child){font:700 var(--fs-micro)/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:end}
+.gx-div.heavy{border-bottom:var(--gx-heavy) solid var(--tx)}
+/* progress: linear (--v 0-100), segmented, stepped */
+.gx-prog{--v:0;position:relative;height:var(--gx-bar);margin:var(--sp-2) 0;background:var(--rule)}
+.gx-prog>i{display:block;position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--v)*1%);background:var(--sx,var(--ac))}
+.gx-prog>i::after{content:"";position:absolute;inset-block:-4px;inset-inline-end:0;width:2px;background:var(--tx)}
+.gx-prog.thin{height:2px}.gx-prog.heavy{height:10px}.gx-prog.done>i{background:var(--sig-ok)}
+.gx-prog.seg{-webkit-mask:var(--mask-seg) 0 0/10px 100% repeat-x;mask:var(--mask-seg) 0 0/10px 100% repeat-x}.gx-prog.seg>i::after{content:none}
+.gx-steps{display:flex;gap:3px}.gx-steps>i{display:block;flex:1;height:var(--gx-bar);background:var(--rule)}
+.gx-steps>i.on{background:var(--sx,var(--ac))}.gx-steps>i.cur{background:var(--tx)}
+@media(prefers-reduced-motion:no-preference){.gx-prog>i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+/* data labels + graphic markers */
+.gx-dl{display:flex;flex-direction:column;gap:4px;min-width:0}                         /* label (m-label) over value (i-num / disp-num) */
+.gx-dl.ruled{padding-top:6px;border-top:1px solid var(--rule-strong)}.gx-dl.lead{padding-top:6px;border-top:var(--gx-heavy) solid var(--sx,var(--ac))}
+.gx-flag{display:inline-block;font:800 11px/1 var(--f-disp);letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;background:var(--tx);color:var(--bg);border-radius:0}
+.gx-flag.acc{background:var(--brand);color:var(--onbrand)}.gx-flag.rec{background:var(--sig-record);color:var(--onam)}
+.gx-key{display:inline-flex;align-items:center;gap:6px;font:600 var(--fs-annot)/1 var(--f-body);letter-spacing:.06em;color:var(--ink-3)}
+.gx-key::before{content:"";width:8px;height:8px;background:var(--k,var(--sx,var(--ac)))}.gx-key.line::before{width:14px;height:2px}
+/* colour roles: set the in-context accent; children using var(--sx,var(--ac)) follow */
+.sig-record{--sx:var(--am);--onac:var(--onam)}.sig-ok{--sx:var(--gn);--onac:var(--onam)}.sig-alert{--sx:var(--dgr);--onac:var(--onrd)}
+.sig-effort{--sx:var(--rd);--onac:var(--onrd)}.sig-volume{--sx:var(--vi);--onac:var(--onvi)}.sig-data{--sx:var(--bl);--onac:var(--onbl)}
+/* print texture: one halftone family, hard-edged, tone from --tx (or accent), never a colour blend */
+.tx-halftone,.tx-hatch,.tx-grid,.surf-print{position:relative;isolation:isolate}
+.tx-halftone::after,.tx-hatch::after,.tx-grid::after,.surf-print::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset-block:0;inset-inline-end:0;width:var(--tx-w,45%);background:var(--tx);opacity:var(--tx-o,.07)}
+.tx-halftone::after,.surf-print::after{-webkit-mask-image:var(--mask-dot);mask-image:var(--mask-dot)}
+.tx-halftone.coarse::after{-webkit-mask-image:var(--mask-dot-coarse);mask-image:var(--mask-dot-coarse)}
+.tx-hatch::after{-webkit-mask-image:var(--mask-hatch);mask-image:var(--mask-hatch)}
+.tx-grid::after{-webkit-mask-image:var(--mask-grid);mask-image:var(--mask-grid);inset-inline-start:0;width:auto}
+.tx-halftone.full::after,.tx-hatch.full::after{inset-inline-start:0;width:auto}
+.tx-halftone.top::after,.tx-hatch.top::after{inset-block-end:auto;inset-inline:0;width:auto;height:var(--tx-h,40%)}
+.tx-accent::after{background:var(--sx,var(--ac))}
+
+/* ---------- 3 · COMPOSITION ---------- */
+.cmp-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:var(--sp-5);align-items:end}     /* asymmetric 7 / 4 */
+.cmp-split.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.cmp-split.wide{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+@media(max-width:359px){.cmp-split,.cmp-split.flip,.cmp-split.wide{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}}
+.cmp-hang{display:grid;grid-template-columns:var(--hang,44px) minmax(0,1fr);column-gap:var(--sp-3)}                 /* number hangs in the margin */
+.cmp-offset{margin-inline-start:var(--sp-5)}.cmp-offset.lg{margin-inline-start:var(--sp-7)}
+.cmp-end{text-align:end;justify-self:end}.cmp-base{align-items:baseline}
+.cmp-bleed{margin-inline:-14px}
+.cmp-open{padding-block:var(--sp-7)}.cmp-pause{margin-block:var(--sp-8)}                                              /* intentional negative space */
+.cmp-pull{margin-block-start:-.22em}                                                                                /* tuck next element under display type */
+.cmp-layer{position:relative;isolation:isolate}.cmp-layer>.under{position:absolute;z-index:-1}
+.cmp-rail{writing-mode:vertical-rl;rotate:180deg;white-space:nowrap}                                                /* vertical margin label (pair with .m-label) */
+.sect-intro{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-4);row-gap:var(--sp-2);align-items:start;margin:var(--sp-7) 0 var(--sp-5)}
+.sect-intro>.gx-no{grid-row:1/span 3;--gx-no-size:var(--fs-num)}
+.sect-intro>:not(.gx-no){grid-column:2;margin:0}
+.sect-intro.solo{grid-template-columns:minmax(0,1fr)}.sect-intro.solo>:not(.gx-no){grid-column:1}
+.sect-intro>p{max-width:var(--measure);font:400 14px/1.55 var(--f-body);color:var(--ink-2)}
+.sect-intro::after{content:"";grid-column:1/-1;display:block;height:8px;margin-top:var(--sp-3);background:var(--ink-4);-webkit-mask:var(--mask-ticks) 0 100%/6px 8px repeat-x;mask:var(--mask-ticks) 0 100%/6px 8px repeat-x}
+
+/* ---------- 4 · SURFACES ---------- */
+.surf-slab{background:var(--sf);border:0;border-radius:0;border-inline-start:var(--gx-bar) solid var(--sx,var(--ac));padding:var(--sp-4)}   /* tonal slab, accent spine */
+.surf-head{background:none;border:0;border-radius:0;border-top:var(--gx-heavy) solid var(--tx);padding:var(--sp-3) 0 0}                           /* open under a heavy rule */
+.surf-print{background:var(--sf);border:0;border-radius:0;padding:var(--sp-4)}                                                                    /* tonal + halftone corner */
+.rule-heavy{border:0;height:0;border-top:var(--gx-heavy) solid var(--tx);margin:var(--sp-5) 0}
+.rule-dbl{border:0;height:5px;border-block:1px solid var(--ink-4);margin:var(--sp-5) 0}
+.rule-dash{border:0;height:0;border-top:1px dashed var(--rule-strong);margin:var(--sp-5) 0}
+hr{border:0;height:0;border-top:1px solid var(--rule);margin:var(--sp-5) 0}
+
+/* buttons: primary (solid display type) > secondary (hairline, inverts on hover) > tertiary (tracked text) */
+.btn.pri,.mbtn .pri,.btn.amb{border-radius:0;letter-spacing:.12em;padding:13px 26px}
+.btn.ink{background:var(--tx);color:var(--bg);border-color:var(--tx);border-radius:0;font:800 17px/1 var(--f-disp);letter-spacing:.12em;text-transform:uppercase;padding:13px 26px}
+.btn.sm{min-height:36px;padding:7px 14px;font-size:13px}.btn.pri.sm,.btn.ink.sm,.btn.amb.sm{font-size:15px;padding:8px 16px}
+.btn.text{background:none;border:0;border-bottom:1px solid var(--ink-4);border-radius:0;padding:10px 2px;font:700 11px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase}
+@media(hover:hover){
+.btn:not(.pri):not(.amb):not(.ink):not(.text):not(.danger):not(:disabled):hover,.mbtn button:not(.pri):not(:disabled):hover{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.btn.danger:not(:disabled):hover{background:var(--dgr);border-color:var(--dgr);color:var(--bg)}
+.btn.ink:not(:disabled):hover{background:var(--sx,var(--brand));border-color:var(--sx,var(--brand));color:var(--onbrand)}
+.btn.text:not(:disabled):hover{border-bottom-color:var(--sx,var(--brand));box-shadow:0 1px 0 var(--sx,var(--brand))}
+}
+.btn[aria-pressed=true],.btn.is-sel{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+/* inputs: tonal field on a measured baseline instead of a full box */
+input[type=number],input[type=text],input[type=date],input[type=datetime-local],input:not([type]),textarea,select{background-color:var(--sf2);border:0;border-bottom:2px solid var(--rule-ink);border-radius:var(--r-xs) var(--r-xs) 0 0}
+input:focus,textarea:focus,select:focus,.wpanel input[type=text]:focus,.wpanel input:not([type]):focus{background-color:color-mix(in srgb,var(--brand) 8%,var(--sf2));border-bottom-color:var(--brand);box-shadow:inset 0 -1px 0 var(--brand)}
+input,select,textarea{accent-color:var(--brand)}
+/* labels: tracked caps with an index square that lights up with the field */
+.fg label,.edxm label,.prs label,.wform label{font-size:var(--fs-micro);font-weight:700;letter-spacing:.18em}
+.fg label::before,.wform label::before{content:"";display:inline-block;width:5px;height:5px;margin-inline-end:7px;vertical-align:1px;background:var(--ink-4)}
+.fg:focus-within label::before,.wform:focus-within label::before{background:var(--brand)}
+/* selected state: ink text + heavy accent bar + faint wash. Square, no glow. */
+.seg button.on,.wks button.on,.fe button.on,.is-sel,[aria-selected=true].gx-tab{color:var(--tx);box-shadow:inset 0 calc(var(--gx-heavy)*-1) 0 var(--sx,var(--ac));background:color-mix(in srgb,var(--sx,var(--ac)) 12%,var(--bg))}
+.seg button.on,.wks button.on,.fe button.on{border-color:var(--rule-ink)}
+.fe button.on{color:var(--tx)}
+.seg button,.wks button,.fe button{border-radius:var(--r-xs)}
+.is-sel-row{position:relative}.is-sel-row::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--gx-heavy);background:var(--sx,var(--ac))}
+.tag,.newb{border-radius:0}
+
+/* Arabic: no tracking, no italics, no tight leading (joined script) */
+html[lang=ar] :is(.m-label,.m-meta,.m-id,.m-stamp,.m-note,.gx-annot,.gx-index,.gx-flag,.gx-key,.btn.text,.fg label,.wform label,.prs label,.edxm label,.disp-num .u,.i-num .u,.gx-div>:last-child){letter-spacing:0;text-transform:none}
+html[lang=ar] :is(.disp-mega,.disp-head,.disp-sub,.i-head,.i-title,.gx-div>:first-child,.btn.pri,.btn.ink,.btn.amb){letter-spacing:0;line-height:1.3}
+html[lang=ar] :is(.disp-mega,.disp-head,.disp-sub,.disp-num) em,html[lang=ar] .disp-ital,html[lang=ar] .gx-no,html[lang=ar] .gx-div::before{font-style:normal}
+html[lang=ar] .disp-ghost::before{content:none}
+html[lang=ar] .gx-div::before{letter-spacing:0}
+/* ===== ATHLETIC EDITORIAL 2.0 — TASK 2: HOME + WORKOUT (appended last; scoped to #main .dbd and #main train() output) =====
+   Uses Task 1 tokens (--mask-*, --gx-*, --ink-*, --sig-*). No gradients, glow or blur. Colour = existing theme tokens only.
+   Home = performance publication (numbered sections, oversized controlled figures, measured rules, annotated chart).
+   Workout = training journal (numbered entries, ruled sets, previous-performance strip, inked completed sets). */
+
+/* ---------- HOME · section heads: oversized italic number + title + date/count annotation ---------- */
+#main .dbd .sec{align-items:flex-end;gap:var(--sp-3)}
+#main .dbd .sec::before{order:0;font:italic 900 clamp(34px,10vw,46px)/.78 var(--f-disp);letter-spacing:-.02em;color:var(--brand)}
+#main .dbd .sec::after{order:2;flex:1;align-self:flex-end;margin-bottom:3px}
+#main .dbd .sec .sa{order:3;flex:none;align-self:flex-end;margin-bottom:2px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ink-3);white-space:nowrap}
+
+/* ---------- HOME · masthead ---------- */
+#main .dbd .hh h2.has .nm{font-style:italic;font-weight:900}
+#main .dbd .hh p{margin-inline-start:min(16vw,84px)}
+#main .dbd .hh-pos{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:var(--sp-3);margin-top:var(--sp-3);font:800 11px/1 var(--f-disp);letter-spacing:.2em;color:var(--ink-3)}
+#main .dbd .hp-b{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:22px}
+#main .dbd .hp-b i{display:block;height:8px;background:var(--rule-strong)}
+#main .dbd .hp-b i.on{height:14px;background:color-mix(in srgb,var(--brand) 55%,var(--bg))}
+#main .dbd .hp-b i.cur{height:22px;background:var(--brand)}
+
+/* ---------- HOME · today / active workout (readable on the accent block) ---------- */
+/* exercise list: its own surface (accent kept for header, numbers, rule) · mobile: number | name over prescription · >=560px: number | name | prescription */
+.dbd .today{--tp:18px}
+#main .dbd .today .xl{counter-reset:xi;display:block;margin:var(--sp-4) calc(-1*var(--tp));padding:2px var(--tp);background:color-mix(in srgb,var(--ac) 7%,var(--sf));color:var(--tx);border-top:4px solid var(--onac)}
+#main .dbd .today .xl>div{counter-increment:xi;display:grid;grid-template-columns:2.25rem minmax(0,1fr);column-gap:var(--sp-3);row-gap:3px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule)}
+#main .dbd .today .xl>div:last-child{border-bottom:0}
+#main .dbd .today .xl>div::before{content:counter(xi,decimal-leading-zero);grid-column:1;grid-row:1/span 2;font:italic 800 17px/1.3 var(--f-disp);letter-spacing:.04em;color:color-mix(in srgb,var(--ac) 65%,var(--tx))}
+#main .dbd .today:not(.rest) .xl b{grid-column:2;grid-row:1;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;color:var(--tx);font:600 15px/1.3 var(--f-body)}
+#main .dbd .today:not(.rest) .xl span{grid-column:2;grid-row:2;min-width:0;white-space:nowrap;font:800 17px/1.1 var(--f-disp);letter-spacing:.02em;color:var(--tx)}
+#main .dbd .today:not(.rest) .xl .cpv-e span{font:600 12px/1.3 var(--f-body);color:var(--dim);white-space:normal}
+@media (min-width:560px){#main .dbd .today .xl>div{grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:baseline}
+ #main .dbd .today:not(.rest) .xl b{grid-column:2;grid-row:1}#main .dbd .today:not(.rest) .xl span{grid-column:3;grid-row:1;text-align:end}
+ #main .dbd .today .xl>div::before{grid-row:1}}
+#main .dbd .today .tl{display:flex;align-items:flex-end;gap:3px;margin:var(--sp-4) 0 0}
+#main .dbd .today .tl i{flex:1 1 0;min-width:2px;max-width:14px;height:10px;background:color-mix(in srgb,var(--onac) 30%,transparent)}
+#main .dbd .today .tl i.on{height:20px;background:var(--onac)}
+#main .dbd .today .tl b{flex:none;margin-inline-start:var(--sp-3);font:900 34px/.9 var(--f-disp);letter-spacing:-.02em;color:var(--onac);font-variant-numeric:tabular-nums}
+#main .dbd .today .tl b small{font:800 13px/1 var(--f-disp);letter-spacing:.04em;color:color-mix(in srgb,var(--onac) 85%,transparent)}
+
+/* ---------- HOME · training week + streak ---------- */
+#main .dbd .wkp-t span::before{counter-increment:dsec;content:counter(dsec,decimal-leading-zero);margin-inline-end:.7em;padding-inline-end:.7em;border-inline-end:1px solid currentColor}
+#main .dbd .wkp .wkstrip{position:relative;padding-top:16px}
+#main .dbd .wkp .wkstrip::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:10px;background:var(--ink-4);-webkit-mask:var(--mask-ticks-major) 0 100%/30px 10px repeat-x;mask:var(--mask-ticks-major) 0 100%/30px 10px repeat-x}
+#main .dbd .wd.done{border-top-width:6px}
+#main .dbd .wd small{font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
+#main .dbd .wkp-s b{font-style:italic;font-size:32px}
+#main .dbd .wkp-b{align-items:flex-end;gap:4px;padding-bottom:0;border-bottom:1px solid var(--ink-4)}
+#main .dbd .wkp-b i:not(.cur){background:var(--rule-ink)}
+#main .dbd .wkp-b i.cur{background:var(--brand)}
+
+/* ---------- HOME · performance (consistency, totals, ruled stat row) ---------- */
+#main .dbd .wc{position:relative;isolation:isolate}
+#main .dbd .wc-tx{position:absolute;z-index:-1;inset-block:0;inset-inline-end:0;width:48%;background:var(--brand);opacity:.15;-webkit-mask:var(--mask-dot-coarse);mask:var(--mask-dot-coarse);pointer-events:none}
+#main .dbd .wc .segs{position:relative;padding-bottom:16px}
+#main .dbd .wc .segs::after{content:"";position:absolute;inset-inline:0;bottom:0;height:10px;background:var(--ink-4);-webkit-mask:var(--mask-ticks-major) 0 100%/30px 10px repeat-x;mask:var(--mask-ticks-major) 0 100%/30px 10px repeat-x}
+#main .dbd .wc .segs i.on{height:24px}
+#main .dbd .wall{counter-reset:wi}
+#main .dbd .ws2>div,#main .dbd .wr>div{counter-increment:wi;position:relative}
+#main .dbd .ws2>div::before,#main .dbd .wr>div::before{content:counter(wi,decimal-leading-zero);display:block;margin-bottom:6px;font:800 10px/1 var(--f-disp);letter-spacing:.2em;color:var(--ink-3)}
+#main .dbd .wr b{font-size:clamp(30px,9vw,42px)}
+#main .dbd .wr div:nth-child(2) b{font-style:italic}
+
+/* ---------- HOME · volume trend: same line/area/dots, framed as a measured plate ---------- */
+#main .dbd .vh{align-items:flex-end;gap:var(--sp-3);padding-top:var(--sp-2);border-top:var(--gx-heavy) solid var(--tx)}
+#main .dbd .vh b small{font:800 .28em/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-inline-start:.4em}
+#main .dbd .vcard .chart{border-bottom:0;border-inline-start:1px solid var(--rule-strong)}
+#main .dbd .vcard .chart .gl{stroke:var(--rule-strong);stroke-dasharray:1 5}
+#main .dbd .vann{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;padding-top:16px}
+#main .dbd .vann::before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:9px;background:var(--tx);opacity:.28;-webkit-mask:var(--mask-hatch);mask:var(--mask-hatch)}
+#main .dbd .vann>div{padding:0 var(--sp-2);border-inline-start:1px solid var(--rule)}
+#main .dbd .vann>div:first-child{padding-inline-start:0;border-inline-start:0}
+#main .dbd .vann .g{display:block;margin-bottom:5px;font:700 10px/1.1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+#main .dbd .vann b{display:block;font:800 clamp(20px,6.2vw,28px)/1 var(--f-disp);letter-spacing:.01em;font-variant-numeric:tabular-nums lining-nums}
+#main .dbd .vann .pk b{color:var(--sig-record)}#main .dbd .vann .lo b{color:var(--ink-2)}
+
+/* ---------- HOME · records + activity ---------- */
+#main .dbd .rec1 em{font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--ink-3)}
+#main .dbd .rlist{border-top-width:var(--gx-heavy)}
+#main .dbd .rlist .ra{border-bottom:1px solid var(--rule)}
+#main .dbd .rlist .ra:first-child .shm b{font-style:italic}
+
+/* ---------- WORKOUT · session intro ---------- */
+#main .dash span{font:700 10px/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+#main .hero:has(#hpc) .ring{position:relative}
+#main .hero:has(#hpc) .ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--rule-ink);pointer-events:none}
+#main .hero:has(#hpc) .hst{gap:0}
+#main .hero:has(#hpc) .hst span{display:flex;flex-direction:column;gap:3px;font:700 10px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;padding-inline:0 var(--sp-5)}
+#main .hero:has(#hpc) .hst #hdur .ic{display:none}
+#main .hero:has(#hpc) .hnx{margin-top:var(--sp-3);padding:var(--sp-2) var(--sp-3);font:600 14px/1.35 var(--f-body)}
+
+/* ---------- WORKOUT · progress rail: numbered segments ---------- */
+#main .wprog{counter-reset:ws;align-items:flex-end;padding-block:4px}
+#main .wseg{counter-increment:ws;position:relative;height:40px;align-content:end}
+#main .wseg::before{content:counter(ws,decimal-leading-zero);position:absolute;inset-block-start:3px;inset-inline-start:0;font:800 10px/1 var(--f-disp);letter-spacing:.1em;color:var(--ink-3)}
+#main .wseg.done::before{color:var(--ac)}#main .wseg.cur::before{color:var(--tx)}
+#main .wseg.cur i{box-shadow:none}
+
+/* ---------- WORKOUT · exercise entry: numeral row + title block + annotation line ---------- */
+#main .ex .ch{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;grid-template-areas:"xn xn xp mn" "ck t t t";align-items:center;column-gap:var(--sp-3);row-gap:var(--sp-2);padding:var(--sp-1) 0 var(--sp-2)}
+#main .ex .ch .xn{grid-area:xn;display:flex;align-items:center;gap:var(--sp-3);font:italic 900 clamp(40px,12vw,56px)/.8 var(--f-disp);letter-spacing:-.02em;color:var(--ink-3);font-variant-numeric:tabular-nums lining-nums}
+#main .ex .ch .xn::after{content:"";flex:1;height:1px;background:var(--rule-strong)}
+#main .ex.cur .ch .xn{color:var(--ac)}
+#main .ex.done .ch .xn{color:transparent;-webkit-text-stroke:1.5px var(--ac)}
+#main .ex .ch .ck.lg{grid-area:ck;align-self:start}
+#main .ex .ch .t{grid-area:t;min-width:0}
+#main .ex .ch .xp{grid-area:xp}
+#main .ex .ch .ib{grid-area:mn}
+#main .ex .ch .xm{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;margin-top:var(--sp-2)}
+#main .ex .ch .xm>*{padding-inline-end:var(--sp-3);margin-inline-end:var(--sp-3);border-inline-end:1px solid var(--rule-strong);line-height:1}
+#main .ex .ch .xm>:last-child{padding:0;margin:0;border:0}
+#main .ex .ch .xm .xs{font:900 22px/1 var(--f-disp);letter-spacing:.01em;color:var(--tx);font-variant-numeric:tabular-nums lining-nums}
+#main .ex .ch .xm .xr{font:700 10px/1.2 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+#main .ex .ch .xm .xu{font:500 12px/1.3 var(--f-body);letter-spacing:.02em;color:var(--dim)}
+
+/* exercise number now lives in the .xn numeral; the group label keeps only the muscle group */
+#main .ex .ch h3::before{content:attr(data-gn)}
+/* ---------- WORKOUT · previous performance strip ---------- */
+#main .ex .last{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px var(--sp-4);margin:var(--sp-1) 0 var(--sp-3);padding:var(--sp-2) 0;border-top:1px dashed var(--rule-strong)}
+#main .ex .last .lt{font:700 10px/1.2 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+#main .ex .last .lp{display:flex;flex-wrap:wrap;gap:4px var(--sp-3)}
+#main .ex .last .lp i{font:700 16px/1 var(--f-disp);font-style:normal;letter-spacing:.01em;color:var(--dim);font-variant-numeric:tabular-nums lining-nums}
+#main .ex .last .lp s{text-decoration:none;margin-inline-end:5px;vertical-align:3px;font:800 9px/1 var(--f-body);color:var(--ink-3)}
+
+/* ---------- WORKOUT · sets: inked when done, boxed only when it is the next set ---------- */
+#main .ex .lbl{border-bottom:1px solid var(--rule-strong);margin-bottom:var(--sp-1)}
+#main .ex .sr.d input{background:none;border-bottom:2px solid var(--ac);border-radius:0;font-weight:900}
+#main .ex .sr.d .sn{font-style:italic;font-weight:900}
+#main .ex .sr.is-next input{height:54px;background:var(--sf2);border-bottom:3px solid var(--ac)}
+#main .ex .sr.is-next .sn{font-size:26px;font-style:italic;font-weight:900}
+#main .ex .sr[data-row]:not(.d):not(.is-next):not(:focus-within) input{background:none;border-bottom:1px solid var(--rule-strong);border-radius:0}
+
+/* ---------- WORKOUT · rest timer: compact ink-on-surface with a measured baseline ---------- */
+#timer{border:0;border-top:3px solid var(--brand);border-radius:0}
+#timer.warn{border-top-color:var(--am)}#timer.go{border-top-color:var(--gn)}
+#timer .tm{font-weight:900;font-size:38px}
+#timer .lb .lk{color:var(--brand);font-weight:800;letter-spacing:.2em}
+#timer.warn .lb .lk{color:var(--am)}#timer.go .lb .lk{color:var(--gn)}
+#timer::after{content:"";position:absolute;inset-inline:0;bottom:0;height:8px;background:var(--ink-4);opacity:.6;pointer-events:none;-webkit-mask:var(--mask-ticks) 0 100%/6px 8px repeat-x;mask:var(--mask-ticks) 0 100%/6px 8px repeat-x}
+#timer .pg2{z-index:1;height:4px}
+#timer button{border-radius:var(--r-xs)}
+@media(max-width:380px){#timer .tm{font-size:32px}}
+
+/* ---------- WORKOUT · finish + session completion ---------- */
+#main .finish{letter-spacing:.16em;text-transform:uppercase}
+#main .finish.ready{background:var(--ac);color:var(--onac);border:2px solid var(--ac)}
+#modal .fx{counter-reset:fx}
+#modal .fx li{counter-increment:fx;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:baseline;column-gap:var(--sp-3)}
+#modal .fx li::before{content:counter(fx,decimal-leading-zero);font:italic 800 14px/1 var(--f-disp);letter-spacing:.04em;color:var(--ink-3)}
+#modal .fx li.ok::before,#modal .fx li.ok b{color:var(--ac)}
+#modal .fx li b{font:800 20px/1 var(--f-disp);font-variant-numeric:tabular-nums}
+#modal .win .wst b{font-style:italic}
+
+/* Arabic: no tracking/italics on the new micro and numeral treatments */
+html[lang=ar] #main .dbd .sec .sa,html[lang=ar] #main .dbd .vann .g,html[lang=ar] #main .dbd .rec1 em,html[lang=ar] #main .dash span,html[lang=ar] #main .hero:has(#hpc) .hst span,html[lang=ar] #main .ex .ch .xm .xr,html[lang=ar] #main .ex .last .lt,html[lang=ar] #timer .lb .lk,html[lang=ar] #main .dbd .wd small,html[lang=ar] #main .finish{letter-spacing:0;text-transform:none}
+html[lang=ar] #main .dbd .hh h2.has .nm,html[lang=ar] #main .dbd .sec::before,html[lang=ar] #main .dbd .wkp-s b,html[lang=ar] #main .dbd .wr div:nth-child(2) b,html[lang=ar] #main .dbd .rlist .ra:first-child .shm b,html[lang=ar] #main .ex .ch .xn,html[lang=ar] #main .ex .sr .sn,html[lang=ar] #modal .win .wst b,html[lang=ar] #modal .fx li::before{font-style:normal}
+
+/* ===== TASK 3 — PROGRESS & HISTORY: performance publication layer (scoped to body[data-tab=stats|log]; last in cascade) ===== */
+body[data-tab=stats] #main{counter-reset:fig}
+/* — Progress: summary band — */
+body[data-tab=stats] #main .tiles.t1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:var(--sp-4) 0 var(--sp-5);border-top:2px solid var(--tx);border-bottom:1px solid var(--rule-strong)}
+body[data-tab=stats] #main .tiles.t1 .tile{background:none;border:0;border-radius:0;clip-path:none;box-shadow:none;padding:14px 12px 14px 0;grid-column:auto;border-top:1px solid var(--rule);min-width:0}
+body[data-tab=stats] #main .tiles.t1 .tile:nth-child(odd){padding-inline:12px 0;border-inline-start:1px solid var(--rule)}
+body[data-tab=stats] #main .tiles.t1 .tile:last-child{grid-column:1/-1;border-inline-start:0;padding-inline:0}
+body[data-tab=stats] #main .tiles.t1 .tile:first-child{grid-column:1/-1;border-top:0;padding:16px 0 18px;border-inline-start:0;display:flex;flex-direction:column-reverse;gap:6px}
+body[data-tab=stats] #main .tiles.t1 .tile:first-child b{font:italic 900 clamp(76px,26vw,124px)/.82 var(--f-disp);letter-spacing:-.03em;color:var(--brand)}
+body[data-tab=stats] #main .tiles.t1 .tile:first-child span{margin:0;font:800 11px/1 var(--f-disp);letter-spacing:.24em;text-transform:uppercase;color:var(--tx)}
+body[data-tab=stats] #main .tiles.t1 .tile:first-child span::before{content:"";display:inline-block;width:26px;height:3px;background:var(--brand);vertical-align:middle;margin-inline-end:10px}
+body[data-tab=stats] #main .tiles.t1 .tile::after{display:none}
+body[data-tab=stats] #main .tiles.t1 .tile b{white-space:normal;font:italic 900 clamp(26px,8vw,36px)/.95 var(--f-disp);letter-spacing:-.01em}
+body[data-tab=stats] #main .tiles.t1 .tile b small{display:block;margin:5px 0 0;font:800 10px/1 var(--f-disp);letter-spacing:.2em;text-transform:uppercase;color:var(--brand)}
+body[data-tab=stats] #main .tiles.t1 .tile span{display:block;margin-top:8px;font:700 10px/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+@media(min-width:700px){body[data-tab=stats] #main .tiles.t1{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body[data-tab=stats] #main .tiles.t1 .tile,body[data-tab=stats] #main .tiles.t1 .tile:nth-child(odd){padding:14px 12px;border-inline-start:1px solid var(--rule)}
+ body[data-tab=stats] #main .tiles.t1 .tile:nth-child(2){border-inline-start:0;padding-inline-start:0}body[data-tab=stats] #main .tiles.t1 .tile:last-child{grid-column:auto;padding-inline:12px 0}}
+/* — Progress: chart plates — */
+body[data-tab=stats] #main .sec{border-top:2px solid var(--tx);padding-top:10px}
+body[data-tab=stats] #main .card.pad.stc{position:relative;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;clip-path:none;box-shadow:none;padding:var(--sp-3) 0 var(--sp-4);counter-increment:fig;overflow:visible}
+body[data-tab=stats] #main .stc::before{content:"F·" counter(fig,decimal-leading-zero);position:absolute;inset-block-start:var(--sp-3);inset-inline-end:0;font:800 10px/1 var(--f-disp);letter-spacing:.24em;color:var(--ink-3)}
+body[data-tab=stats] #main .stc .vh{flex-wrap:wrap;border-bottom:0;padding-bottom:0;align-items:flex-end;gap:6px 10px;margin-bottom:6px;padding-inline-end:44px}
+body[data-tab=stats] #main .stc .vh span{order:-1;flex:1 0 100%;max-width:none;font:800 10px/1 var(--f-disp);letter-spacing:.22em;color:var(--tx)}
+body[data-tab=stats] #main .stc .vh span::before{content:"";display:inline-block;width:18px;height:2px;background:var(--brand);vertical-align:middle;margin-inline-end:8px}
+body[data-tab=stats] #main .stc .vh b{font:italic 900 clamp(48px,15vw,68px)/.85 var(--f-disp);letter-spacing:-.03em;color:var(--tx)}
+body[data-tab=stats] #main .stc .vh b small{font:800 12px/1 var(--f-disp);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin-inline-start:6px}
+body[data-tab=stats] #main .stc .vh em{font:800 11px/1 var(--f-disp);letter-spacing:.08em;padding:4px 7px;border:1px solid currentColor;margin-bottom:4px}
+body[data-tab=stats] #main .stc .vh em.cmp{color:var(--am);border-style:dashed}
+body[data-tab=stats] #main .chs text{font:700 10px var(--f-disp);letter-spacing:.06em}
+body[data-tab=stats] #main .chs .ln{stroke-width:3.5;stroke-linejoin:round}
+body[data-tab=stats] #main .chs .avg{stroke:var(--am);stroke-width:1;stroke-dasharray:5 3}
+body[data-tab=stats] #main .chs .avl{font:800 10px var(--f-disp);letter-spacing:.08em;fill:var(--am)}
+body[data-tab=stats] #main .chs .au{font:800 9px var(--f-disp);letter-spacing:.2em;text-transform:uppercase;fill:var(--ink-3)}
+body[data-tab=stats] #main .chs .pkl{stroke:var(--brand);stroke-width:1;stroke-dasharray:1 3}
+body[data-tab=stats] #main .chs .vl{font:900 italic 13px var(--f-disp)}
+body[data-tab=stats] #main .lgd{font:800 10px var(--f-disp);letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+body[data-tab=stats] #main .lgd::after{content:"╌╌ Ø";color:var(--am)}
+body[data-tab=stats] #main .chf{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font:800 10px var(--f-disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+body[data-tab=stats] #main .chf b{font:italic 900 15px var(--f-disp);letter-spacing:0;color:var(--tx);margin-inline-start:4px}
+/* — Progress: personal records as editorial moments — */
+body[data-tab=stats] #main .prg{grid-template-columns:minmax(0,1fr);gap:0;border-top:2px solid var(--tx)}
+body[data-tab=stats] #main .prc{background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;clip-path:none;box-shadow:none;overflow:visible;padding:14px 0}
+body[data-tab=stats] #main .prc::before{display:none}
+body[data-tab=stats] #main .prc-id{font:800 10px/1 var(--f-disp);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+body[data-tab=stats] #main .prc-id i{font-style:normal;margin-inline:6px;color:var(--am)}
+body[data-tab=stats] #main .prc-d{font:800 10px/1 var(--f-disp);font-style:normal;letter-spacing:.14em;color:var(--am);margin-inline-start:8px}
+body[data-tab=stats] #main .prc-t h4{font:italic 900 clamp(20px,6vw,26px)/1 var(--f-disp);text-transform:uppercase;letter-spacing:0}
+body[data-tab=stats] #main .prc-t{flex-wrap:wrap;gap:6px 10px}
+body[data-tab=stats] #main .prc-t h4{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}
+body[data-tab=stats] #main .prc.ft{padding:22px 0 20px 16px;border-inline-start:6px solid var(--am);background:linear-gradient(90deg,color-mix(in srgb,var(--am) 10%,transparent),transparent 75%)}
+body[data-tab=stats] #main .prc.ft .prc-t h4{font-size:clamp(26px,8vw,36px)}
+body[data-tab=stats] #main .prc.ft .prc-m b{font-size:clamp(88px,28vw,140px);letter-spacing:-.04em;line-height:.8}
+body[data-tab=stats] #main .prc.ft .prc-m b small{font:800 14px var(--f-disp);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--am);margin-inline-start:8px}
+body[data-tab=stats] #main .prc.cm{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id id" "t m" "s s";column-gap:var(--sp-4);align-items:end}
+body[data-tab=stats] #main .prc.cm .prc-id{grid-area:id}body[data-tab=stats] #main .prc.cm .prc-t{grid-area:t;align-self:center}body[data-tab=stats] #main .prc.cm .prc-s{grid-area:s;margin-top:10px}
+body[data-tab=stats] #main .prc.cm .prc-m{grid-area:m;margin:0;text-align:end}
+body[data-tab=stats] #main .prc.cm .prc-m b{font-size:clamp(38px,11vw,52px);margin-top:4px}
+body[data-tab=stats] #main .prc.cm .prc-l{background:none;color:var(--mu);padding:0}
+body[data-tab=stats] #main .prc.new:not(.ft){border-inline-start:3px solid var(--am);padding-inline-start:12px}
+body[data-tab=stats] #main .prc-s b{font-size:22px}
+@media(min-width:700px){body[data-tab=stats] #main .prg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-6)}body[data-tab=stats] #main .prc.ft{grid-column:1/-1}}
+/* — Progress: weekly / monthly / calendar — */
+body[data-tab=stats] #main .card.pad.tw{background:none;border:0;border-radius:0;clip-path:none;box-shadow:none;padding:0;overflow-x:auto}
+body[data-tab=stats] #main .st-t th{font:800 10px var(--f-disp);letter-spacing:.18em;border-bottom:2px solid var(--tx)}
+body[data-tab=stats] #main .st-t td.r{font:italic 800 16px var(--f-disp)}
+body[data-tab=stats] #main .st-t td:first-child{font:700 12px var(--f-disp);letter-spacing:.06em;text-transform:uppercase}
+body[data-tab=stats] #main .heat-card{background:none;border:0;border-top:2px solid var(--tx);border-radius:0;clip-path:none;box-shadow:none;padding-inline:0}
+body[data-tab=stats] #main .heat-head h3{font:italic 900 24px/1 var(--f-disp);text-transform:uppercase}
+body[data-tab=stats] #main .heat-stat b{font:italic 900 clamp(40px,12vw,56px)/.85 var(--f-disp)}
+body[data-tab=stats] #main .heat-stat:first-child b{color:var(--brand)}
+body[data-tab=stats] #main .heat-stat span{font:800 10px var(--f-disp);letter-spacing:.16em;text-transform:uppercase}
+/* — History: archive — */
+body[data-tab=log] #main .filters{display:grid;gap:var(--sp-3);border-top:2px solid var(--tx);padding-top:var(--sp-2);margin-bottom:var(--sp-4)}
+body[data-tab=log] #main .filters .pills{gap:0;overflow-x:auto;border-bottom:1px solid var(--rule);scrollbar-width:none}
+body[data-tab=log] #main .pills button{flex:none;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;color:var(--mu);font:800 12px var(--f-disp);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+body[data-tab=log] #main .pills button.on{background:none;color:var(--tx);border-bottom-color:var(--brand)}
+body[data-tab=log] #main .filters input{border:0;border-bottom:1px solid var(--ln2);border-radius:0;background:none;padding-inline:0}
+body[data-tab=log] #loglist{position:relative;padding-inline-start:22px}
+body[data-tab=log] #loglist::before{content:"";position:absolute;inset-block:40px 0;inset-inline-start:6px;border-inline-start:1px solid var(--rule-strong)}
+body[data-tab=log] #main .lsum{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 var(--sp-2) -22px;font:800 11px var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+body[data-tab=log] #main .lsum span:first-child{color:var(--tx)}body[data-tab=log] #main .lsum .ic{width:12px;height:12px;vertical-align:-1px;color:var(--am)}
+body[data-tab=log] #main .mh{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:var(--sp-6) 0 var(--sp-3);padding:0 0 8px;border-bottom:1px solid var(--rule-strong)}
+body[data-tab=log] #main .mh::before{content:"";position:absolute;inset-inline-start:-21px;bottom:-6px;width:11px;height:11px;background:var(--brand);transform:rotate(45deg)}
+body[data-tab=log] #main .mh::after{content:attr(data-m);position:absolute;inset-inline-end:0;top:-22px;font:italic 900 72px/1 var(--f-disp);color:color-mix(in srgb,var(--tx) 6%,transparent);pointer-events:none}
+body[data-tab=log] #main .mh span:first-child{font:italic 900 clamp(26px,8vw,36px)/.9 var(--f-disp);text-transform:uppercase;letter-spacing:0}
+body[data-tab=log] #main .mh span:last-child{font:800 10px/1.3 var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--mu);text-align:end}
+body[data-tab=log] #main .card.sc{background:none;border:0;border-top:1px solid var(--rule);border-inline-start:4px solid var(--ac);border-radius:0;clip-path:none;box-shadow:none;margin:0}
+body[data-tab=log] #main .card.sc.open{background:color-mix(in srgb,var(--sf2) 60%,transparent)}
+body[data-tab=log] #main .dbx{width:52px;height:auto;background:none;color:var(--tx);border:0;border-radius:0;clip-path:none;box-shadow:none;padding:0}
+body[data-tab=log] #main .dbx>div{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}
+body[data-tab=log] #main .dbx b{order:1;font:italic 900 34px/.9 var(--f-disp);color:var(--tx)}
+body[data-tab=log] #main .dbx small{order:2;font:800 10px var(--f-disp);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);opacity:1}
+body[data-tab=log] #main .dbx em{order:0;font:800 9px var(--f-disp);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--ac)}
+body[data-tab=log] #main .shm .sq{display:block;font:800 10px/1 var(--f-disp);letter-spacing:.24em;color:var(--ac);margin-bottom:3px}
+body[data-tab=log] #main .shm b{font-size:clamp(20px,6vw,26px)}
+body[data-tab=log] #main .xpv{margin:0 14px 10px;display:grid;gap:6px}
+body[data-tab=log] #main .gbar{display:flex;gap:2px;height:5px}
+body[data-tab=log] #main .gbar i{min-width:5px;background:var(--gc,var(--mu));transform:skewX(-20deg)}
+body[data-tab=log] #main .xpv p{margin:0;font:600 12px/1.4 var(--f-body);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-tab=log] #main .sc.open .xpv{display:none}
+body[data-tab=log] #main .sst b{font:italic 900 22px/1 var(--f-disp)}
+body[data-tab=log] #main .sd{counter-reset:xe}
+body[data-tab=log] #main .sd .xb{counter-increment:xe;position:relative;margin-top:0;padding:14px 0 6px 44px;border-inline-start:0;border-top:1px solid var(--rule)}
+body[data-tab=log] #main .sd .xb::before{content:counter(xe,decimal-leading-zero);position:absolute;inset-inline-start:0;top:14px;font:italic 900 26px/1 var(--f-disp);color:var(--gc,var(--mu))}
+body[data-tab=log] #main .sd .sp{border-radius:0;border-width:0 0 2px;background:none;padding:4px 2px}
+body[data-tab=log] #main .sd .sp.dn{border-bottom-color:var(--gn)}body[data-tab=log] #main .sd .sp.pr{border-bottom-color:var(--am)}
+html[lang=ar] body[data-tab=stats] #main .chs text,html[lang=ar] body[data-tab=stats] #main .stc .vh b,html[lang=ar] body[data-tab=log] #main .mh span:first-child{letter-spacing:0}
+
+/* ===== TASK 4 — COACH · PROGRAM · SETTINGS · NAV · SUPPORTING UI (last in cascade) ===== */
+/* — Coach — */
+body[data-tab=coach] #main .subt button{padding-inline-end:10px;font-size:clamp(12px,3.6vw,17px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:5px}
+body[data-tab=coach] #main .subt .ti{font:800 9px/1 var(--f-disp);font-style:normal;letter-spacing:.22em;color:var(--ink-3)}
+body[data-tab=coach] #main .subt button.on .ti{color:var(--brand)}
+body[data-tab=coach] #main .cx-k{display:flex;align-items:center;gap:10px;margin:calc(-1*var(--sp-2)) 0 var(--sp-4);font:800 10px/1 var(--f-disp);letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+body[data-tab=coach] #main .cx-k span:first-child{color:var(--brand)}
+body[data-tab=coach] #main .cx-k i{flex:1;height:8px;background:repeating-linear-gradient(90deg,var(--rule-ink) 0 1px,transparent 1px 6px) 100% 100%/100% 6px no-repeat}
+body[data-tab=coach] #main .card.pad.nx{position:relative}
+body[data-tab=coach] #main .card.pad.nx::after{content:"→";position:absolute;inset-block-start:var(--sp-3);inset-inline-end:var(--sp-4);font:800 18px/1 var(--f-disp);color:var(--gc,var(--sx))}
+/* — Program: workbook — */
+body[data-tab=plan] #main{counter-reset:phn}
+body[data-tab=plan] #main .dc{counter-reset:dcn;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:2px solid var(--tx);margin-bottom:var(--sp-4)}
+body[data-tab=plan] #main .dc button{counter-increment:dcn;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;text-align:start;background:none;border:0;border-bottom:1px solid var(--rule);border-inline-start:4px solid var(--ac);border-radius:0;clip-path:none;box-shadow:none;padding:14px 64px 14px 14px}
+body[data-tab=plan] #main .dc button .ic{grid-row:1/span 3;width:24px;height:24px;color:var(--ac)}
+body[data-tab=plan] #main .dc button b{font:italic 900 clamp(22px,7vw,28px)/1 var(--f-disp);text-transform:uppercase}
+body[data-tab=plan] #main .dc button span{grid-column:2;font:700 11px/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+body[data-tab=plan] #main .dc button::after{content:counter(dcn,decimal-leading-zero);position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font:italic 900 40px/1 var(--f-disp);color:color-mix(in srgb,var(--tx) 14%,transparent)}
+@media(min-width:700px){body[data-tab=plan] #main .dc{grid-template-columns:repeat(3,minmax(0,1fr))}body[data-tab=plan] #main .dc button{border-bottom:0;border-inline-end:1px solid var(--rule)}}
+body[data-tab=plan] #main .ph{display:block;background:none;border:0;border-top:1px solid var(--rule);border-radius:0;clip-path:none;box-shadow:none;padding:12px 0}
+body[data-tab=plan] #main .ph.cur{border-inline-start:6px solid var(--brand);padding-inline-start:12px}
+body[data-tab=plan] #main .ph b{display:block;font:800 13px/1.2 var(--f-disp);letter-spacing:.14em;text-transform:uppercase}
+body[data-tab=plan] #main .ph span{display:block;margin-top:4px;font:400 13px/1.5 var(--f-body);color:var(--dim)}
+body[data-tab=plan] #main .dc~.ph{counter-increment:phn;display:grid;grid-template-columns:3.4rem minmax(0,1fr);column-gap:var(--sp-3);align-items:start}
+body[data-tab=plan] #main .dc~.ph::before{content:"P" counter(phn);grid-row:1/span 2;font:italic 900 34px/.9 var(--f-disp);color:var(--brand)}
+body[data-tab=plan] #main .dc~.ph>*{grid-column:2}
+body[data-tab=plan] #main .wks{display:flex;gap:0;border-top:2px solid var(--tx);border-bottom:1px solid var(--rule);margin-bottom:var(--sp-3);overflow:hidden}
+body[data-tab=plan] #main .wks button{flex:1 1 0;min-width:0;height:44px;padding:0;border:0;border-inline-end:1px solid var(--rule);border-radius:0;background:none;clip-path:none;box-shadow:none;font:800 14px/1 var(--f-disp);color:var(--mu)}
+body[data-tab=plan] #main .wks button:last-child{border-inline-end:0}
+body[data-tab=plan] #main .wks button.has{box-shadow:inset 0 -3px 0 var(--brand)}
+body[data-tab=plan] #main .wks button.on{background:var(--tx);color:var(--bg)}
+body[data-tab=plan] #main .card.pad:has(.pd){background:none;border:0;border-top:2px solid var(--tx);border-radius:0;clip-path:none;box-shadow:none;padding:0}
+body[data-tab=plan] #main .pd{padding:0;border-bottom:1px solid var(--rule)}
+body[data-tab=plan] #main details.pd>summary,body[data-tab=plan] #main .pd.pdx{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;column-gap:12px;align-items:start;padding:14px 0;list-style:none}
+body[data-tab=plan] #main .pd .pn{font:italic 900 24px/1 var(--f-disp);color:var(--ac)}
+body[data-tab=plan] #main .pd summary b:first-child,body[data-tab=plan] #main .pd.pdx>div:nth-child(2)>b{font:700 16px/1.25 var(--f-body);overflow-wrap:break-word}
+body[data-tab=plan] #main .pd>summary>div:last-child b,body[data-tab=plan] #main .pd.pdx>div:last-child b{font:italic 900 22px/1 var(--f-disp)}
+body[data-tab=plan] #main .pd .meta{margin-top:3px;font:700 10px/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+body[data-tab=plan] #main details.pd[open]{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+body[data-tab=plan] #main details.pd>p{margin:0 0 8px;padding-inline:calc(2.5rem + 12px) 8px}
+body[data-tab=plan] #main details.pd>p:last-child{padding-bottom:12px}
+body[data-tab=plan] #main .box{background:none;border:0;border-top:2px solid var(--tx);border-radius:0;clip-path:none;box-shadow:none;padding:14px 0}
+body[data-tab=plan] #main .box h2{font:900 italic 24px/1 var(--f-disp);letter-spacing:0;text-transform:uppercase}
+body[data-tab=plan] #main .tw th{font:800 10px var(--f-disp);letter-spacing:.18em;border-bottom:2px solid var(--tx)}
+body[data-tab=plan] #main .tw td{font:italic 800 16px var(--f-disp)}body[data-tab=plan] #main .tw td:first-child{font:700 13px var(--f-disp);font-style:normal;letter-spacing:.06em}
+/* — Settings: quieter, ruled — */
+body[data-tab=data] #main .meta{max-width:60ch}
+body[data-tab=data] #main .sws{gap:8px}
+body[data-tab=data] #main .sws .sw,body[data-tab=data] #main .sws input[type=color]{border-radius:var(--r-xs)}
+body[data-tab=data] #main .sws .sw.on{outline:2px solid var(--tx);outline-offset:3px}
+body[data-tab=data] #main .kv{display:grid;grid-template-columns:auto 1fr;column-gap:var(--sp-4)}
+body[data-tab=data] #main .kv>*{padding:8px 0;border-bottom:1px dotted var(--rule-strong)}
+body[data-tab=data] #main .kv span{font:700 10px/1.6 var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+body[data-tab=data] #main .kv b{text-align:end}
+body[data-tab=data] #main .themes .tt.on{box-shadow:inset 0 -3px 0 var(--brand)}
+/* — Floating navigation (mobile): detached, rounded, compact, safe-area aware — */
+@media(max-width:899px){
+ nav{inset-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;padding:5px;gap:2px;border:1px solid var(--rule-strong);border-radius:24px;background:color-mix(in srgb,var(--sf) 97%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 30px -12px var(--shd),inset 0 1px 0 color-mix(in srgb,var(--tx) 8%,transparent)}
+ nav button{min-height:48px;gap:4px;border-radius:19px;font:800 clamp(6.6px,2vw,9px)/1 var(--f-disp);letter-spacing:.01em;text-transform:uppercase;padding-inline:0}
+ nav button.on{background:color-mix(in srgb,var(--tx) 9%,transparent);color:var(--tx)}
+ nav button.on::before{top:3px;width:14px;height:3px;margin-inline-start:-7px;border-radius:3px}
+ nav button.on .ic,nav button.on .ic.nv{color:var(--brand)}}
+/* — Dialogs, menus, empty states — */
+#modal .mb{border-top:0;position:relative;border:1px solid var(--rule-strong)}
+#modal .mb::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--brand) 0 56px,var(--tx) 56px)}
+#modal .mbtn{flex-wrap:wrap;justify-content:stretch;gap:8px}
+#modal .mbtn button{flex:1 1 120px;min-height:46px;border-radius:var(--r-xs);font:800 14px/1 var(--f-disp);letter-spacing:.1em;text-transform:uppercase}
+#modal .mi2{counter-reset:mi;display:grid;border-top:1px solid var(--rule-strong)}
+#modal .mi2 button{counter-increment:mi;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:start;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;font:700 16px/1.2 var(--f-body)}
+#modal .mi2 button::before{content:counter(mi,decimal-leading-zero);flex:none;font:italic 900 14px/1 var(--f-disp);color:var(--ink-3)}
+#modal .mi2 .dng{color:var(--dgr)}
+#main .lempty{justify-items:start;text-align:start;gap:6px;padding:28px 18px;background:none;border:1px dashed var(--rule-strong);border-radius:var(--r-s);clip-path:none}
+#main .lempty>.ic{padding:0;width:40px;height:40px;border-radius:0;background:none;color:var(--brand);animation:none;margin-bottom:8px}
+#main .lempty b{font:900 italic 26px/1 var(--f-disp);text-transform:uppercase}
 </style>
 <script>/* ===== FORMA i18n engine (Task 1) =====
    One translation engine for the whole app. UI language is an INSTALLATION-level preference stored in "forma.lang":
@@ -3334,7 +3889,7 @@ if(SYSMQ&&!window.__formaSysThemeBound){window.__formaSysThemeBound=true;try{SYS
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSystemTheme()});addEventListener("pageshow",syncSystemTheme)}
 </script></head><body>
 <header><div class="hin"><div class="logo"><i id="lg"></i><div><h1>FORMA</h1><small id="tagline">TRAIN · TRACK · PROGRESS</small></div></div><div class="wgrp"><button id="workspaceBtn" class="chip" type="button" style="min-width:0;overflow:hidden;text-overflow:ellipsis" aria-label="Switch workspace">☷ Workspace</button><span id="hs"></span></div></div></header>
-<div class="wrap"><div class="wks" id="wk"></div><div id="main"></div></div>
+<div class="wrap"><div id="folio" aria-hidden="true"><span></span><span></span><span></span></div><div class="wks" id="wk"></div><div id="main"></div></div>
 <div id="timer" role="timer"><span class="tm" id="tm">0:00</span><span class="lb" id="tl">Rest</span><div class="tbt"><button data-t="-15">−15</button><button data-t="15">+15</button><button data-t="0" id="tskip">Skip</button></div><span class="tnxl" id="tnx" hidden></span><i class="pg2" id="tp"></i></div>
 <nav id="nav"></nav><div id="modal"></div><div id="toast"></div><div id="editor"></div><datalist id="exnames"></datalist>
 <input type="file" id="imp" accept="application/json,.json,text/plain" hidden><input type="file" id="workspaceImport" accept="application/json,.json" hidden><div id="workspaceLayer" role="dialog" aria-modal="true" aria-label="FORMA workspaces"><div class="wpanel" id="workspacePanel"></div></div>
@@ -3512,9 +4067,10 @@ function bk(){const l=A.lastExp,mod=meta.lastMod||0;
  const d=Math.floor((Date.now()-l)/864e5),ch=mod>l+2000;
  return{c:ch||d>7?"warn":"",t:"Backup "+(d<=0?"today":d+"d ago")+(ch?" · changes":"")}}
 function applyStaticI18n(){I18N.apply();const q=(id,v)=>{const e=$(id);if(e)e.textContent=v};q("tagline",t("app.tagline"));q("tskip",t("timer.skip"));const tl=$("timer");if(tl&&!tl.classList.contains("on"))q("tl",t("timer.rest"));const wl=$("workspaceLayer");if(wl)wl.setAttribute("aria-label",t("ws.layerAria"))}
+function folio(){const f=$("folio");if(!f)return;const b=[...$("nav").children],i=b.findIndex(x=>x.dataset.tab==tab)+1,n=b.length;let d="";try{d=new Date().toLocaleDateString(I18N.lang||undefined,{weekday:"short",day:"2-digit",month:"short"})}catch(e){}const c=f.children;c[0].textContent="FORMA";c[1].textContent="Nº "+String(i).padStart(2,"0")+" / "+String(n).padStart(2,"0");c[2].textContent=d}
 function render(keep){const sc=scrollY;applyStaticI18n();document.body.dataset.tab=tab;
  $("lg").innerHTML=ic("train");
- $("nav").innerHTML=TABS.map(([k,n])=>`<button class="${tab==k?"on":""}" data-tab="${k}" aria-label="${t("tab."+k)}">${navIc(k)}${t("tab."+k)}</button>`).join("");
+ $("nav").innerHTML=TABS.map(([k,n])=>`<button class="${tab==k?"on":""}" data-tab="${k}" aria-label="${t("tab."+k)}">${navIc(k)}${t("tab."+k)}</button>`).join("");folio();
  const b=bk();$("hs").innerHTML=`<button class="bkd ${b.c}" data-tab="data" aria-label="${b.t}" title="${b.t}"><i></i></button>`;
  $("wk").style.display=tab=="train"?"flex":"none";
  $("wk").innerHTML=Array.from({length:12},(_,i)=>{const c=H.filter(s=>s.week==i+1).length;return`<button class="${wk==i+1?"on":""} ${c?"has":""} ${c>=3?"full":""}" data-wk="${i+1}" aria-label="${t("week.n",{n:i+1})}">${i+1}</button>`}).join("");
@@ -3537,14 +4093,14 @@ function train(){
  <section class="card hero${cr?" cpv":""} c-${d}" data-g="${cr?t("train.custom"):dayN(d)}"><div class="ring">${ringSvg(pc,30)}<b id="hpc">${pc}%</b></div><div style="min-width:0"><div class="kick" id="hk">${inprog?'<i class="live"></i>'+t("train.inProgress"):t("train.ready")}</div>${cr?`<h2>${esc(cr.dayName)}</h2><div class="meta">${t("train.programName",{n:esc(cr.programName)})}</div>`:`<h2>${NAMES[d]}</h2>`}<div class="meta">${t("week.n",{n:w})} · ${esc(p[0])}</div>
  <div class="hst"><span><b id="hsets">${st.dn}/${st.t}</b> ${t("u.sets")}</span><span><b id="hvol">${fmt(Math.round(st.vol))}</b> ${t("u.kg")}</span><span id="hdur">${t0?ic("train","")+" <b>"+fd((t0.l-t0.s)/1000)+"</b>":""}</span></div><div class="hnx" id="hnx" hidden></div></div></section>
  <p class="note"><b>${p[0]}:</b> ${p[1]}</p><div class="c-${d}">${L.length?`<div class="wprog" id="wprog" role="group" aria-label="${esc(tn("n.exercise",L.length))}">${L.map(x=>`<button type="button" class="wseg" data-jump="${x.id}" aria-label="${esc(x.name)}"><i></i></button>`).join("")}<span class="wcnt" id="wcnt"></span></div>`:""}`;
- L.forEach(x=>{const prev=lastFor(d,x.name),eff=[];let sg=suggestW(x,prev);if(sg&&[...Array(x.planned)].every((_,s)=>{const q=num((A.sets[`${w}-${d}-${x.id}-${s}`]||{}).w);return q!=null&&q>=sg.w}))sg=null;let all=true,rows="",nd=0;
+ L.forEach((x,xi)=>{const prev=lastFor(d,x.name),eff=[];let sg=suggestW(x,prev);if(sg&&[...Array(x.planned)].every((_,s)=>{const q=num((A.sets[`${w}-${d}-${x.id}-${s}`]||{}).w);return q!=null&&q>=sg.w}))sg=null;let all=true,rows="",nd=0;
   for(let s=0;s<x.planned;s++){const key=`${w}-${d}-${x.id}-${s}`,sv=A.sets[key]||{},p0=prev&&(prev.sets[s]||prev.sets[prev.sets.length-1]),swp=s>0&&eff[s-1]&&eff[s-1].sw!=null;
    const pw=swp?eff[s-1].sw:x.tw!=null?x.tw:p0?p0.w:(s>0&&eff[s-1]?eff[s-1].w:null),pr=p0?p0.r:(s>0&&eff[s-1]?eff[s-1].r:null);
    const sw=num(sv.w),sr=num(sv.r);eff[s]={w:sw!=null?sw:pw,r:sr!=null?sr:pr,sw};if(!sv.d)all=false;else nd++;
    rows+=`<div class="sr ${sv.d?"d":""}" data-row="${key}"><span class="sn">${s+1}</span><input class="${sw!=null?"":"pf"}" type="number" step="any" inputmode="decimal" enterkeyhint="next" placeholder="kg" data-k="${key}" data-f="w" value="${sw!=null?esc(sv.w):pw??""}" aria-label="${t("train.weightSet",{n:s+1})}"><input class="${sr!=null?"":"pf"}" type="number" step="any" inputmode="numeric" enterkeyhint="next" placeholder="${esc(x.rng)}" data-k="${key}" data-f="r" value="${sr!=null?esc(sv.r):pr??""}" aria-label="${t("train.repsSet",{n:s+1})}"><button class="ck ${sv.d?"on":""}" data-done="${key}" data-rest="${x.rest}" data-nm="${esc(x.name)}" aria-label="${t("train.setDone",{n:s+1})}">${ic("check")}</button></div>`}
   const wk2=`${w}-${d}-${x.id}`,wu=(A.wu[wk2]||[]).map((q,i)=>`<div class="sr wu"><span class="sn">W</span><input type="number" step="any" inputmode="decimal" placeholder="kg" data-wu="${wk2}" data-wi="${i}" data-f="w" value="${esc(q.w??"")}"><input type="number" step="any" inputmode="numeric" placeholder="${t("ph.reps")}" data-wu="${wk2}" data-wi="${i}" data-f="r" value="${esc(q.r??"")}"><button class="ib" data-wudel="${wk2}" data-wi="${i}" aria-label="${t("train.rmWarm")}">${ic("x")}</button></div>`).join("");
-  h+=`<div class="card ex${cr?" cpx":""} g-${String(x.g||"other").toLowerCase().replace(/[^a-z]/g,"")} ${all&&x.planned?"done":""}" data-ex="${x.id}" style="--p:${x.planned?nd/x.planned:0}"><div class="ch"><button class="ck lg ${all&&x.planned?"on":""}" data-all="${x.id}" aria-label="${t("train.markAll")}">${ic("check")}</button><div class="t"><h3 data-gn="${esc(tg(x.g||""))}">${esc(x.name)}${x.sub?`<i class="tag">${t("train.swapped")}</i>`:""}</h3><div class="meta${cr?" cpv-m":""}">${cr?`<b>${iso(x.planned+" × "+esc(x.rng))}</b>`:`${iso(x.planned+" × "+esc(x.rng))}`} · ${t("train.rest")} ${restStr(x.rest)}${cr?"":" · "+esc(x.mus)}</div></div><span class="xp">${nd}/${x.planned}</span><button class="ib" data-menu="${x.id}" aria-label="${t("train.options")}">${ic("more")}</button></div>
-  ${prev?`<div class="last">${t("train.lastTime",{ago:ago(prev.ts)})}: ${iso(prev.sets.map(q=>`${q.w!=null?q.w:"?"}×${q.r!=null?q.r:"?"}`).join(" · "))}</div>`:""}
+  h+=`<div class="card ex${cr?" cpx":""} g-${String(x.g||"other").toLowerCase().replace(/[^a-z]/g,"")} ${all&&x.planned?"done":""}" data-ex="${x.id}" style="--p:${x.planned?nd/x.planned:0}"><div class="ch"><button class="ck lg ${all&&x.planned?"on":""}" data-all="${x.id}" aria-label="${t("train.markAll")}">${ic("check")}</button><span class="xn" aria-hidden="true">${String(xi+1).padStart(2,"0")}</span><div class="t"><h3 data-gn="${esc(tg(x.g||""))}">${esc(x.name)}${x.sub?`<i class="tag">${t("train.swapped")}</i>`:""}</h3><div class="meta xm${cr?" cpv-m":""}"><b class="xs">${iso(x.planned+" × "+esc(x.rng))}</b><span class="xr">${t("train.rest")} ${restStr(x.rest)}</span>${cr?"":`<span class="xu">${esc(x.mus)}</span>`}</div></div><span class="xp">${nd}/${x.planned}</span><button class="ib" data-menu="${x.id}" aria-label="${t("train.options")}">${ic("more")}</button></div>
+  ${prev?`<div class="last"><span class="lt">${t("train.lastTime",{ago:ago(prev.ts)})}</span><span class="lp">${prev.sets.map((q,qi)=>`<i><s>${qi+1}</s>${iso(`${q.w!=null?q.w:"?"}×${q.r!=null?q.r:"?"}`)}</i>`).join("")}</span></div>`:""}
   ${sg?`<div class="sug"><span>${t(sg.same?"train.sugSame":"train.sug",{w:"<b>"+sg.w+" kg</b>",top:sg.top,from:sg.from})}</span><button class="btn" data-sugw="${x.id}|${sg.w}|${x.planned}">${t("train.useKg",{w:sg.w})}</button></div>`:""}
   ${x.tpl?`<div class="det" id="d${x.id}"><p><b>${t("train.start")}</b> ${esc(x.start)}</p><p><b>${t("train.how")}</b> ${esc(x.how)}</p><p><b>${t("train.noEquip")}</b> ${esc(x.altT)}</p></div>`:""}
   ${x.note&&String(x.note).trim()?`<p class="meta xnote" style="margin:6px 0;white-space:pre-wrap">${ic("edit","")} ${esc(x.note)}</p>`:""}
@@ -3598,13 +4154,14 @@ function detail(s,pr){const F=pr.flags,FEL={f:t("fe.f"),e:t("fe.e"),d:t("fe.d")}
 function logList(){const pr=prData(),q=lf.q.trim().toLowerCase();
  let L=sorted().filter(s=>(lf.day=="all"||(lf.day=="custom"?!!s.program:!s.program&&s.day==lf.day))&&(!q||s.ex.some(e=>e.name.toLowerCase().includes(q))||s.notes.toLowerCase().includes(q)||s.phase.toLowerCase().includes(q)||tph(s.phase).toLowerCase().includes(q)));
  if(!L.length)return`<div class="card pad lempty">${ic("log")}<b>${H.length?t("log.noMatch"):t("log.starts")}</b><p class="meta">${H.length?t("log.tryOther"):t("log.startsP")}</p>${H.length?"":`<button class="btn pri" data-tab="train">${ic("train")} ${t("log.startBtn")}</button>`}</div>`;
- let h="",cm="";const ml=m=>{const g=L.filter(s=>new Date(s.ts).getFullYear()+"-"+new Date(s.ts).getMonth()==m);return g};
+ let h="",cm="",tv=0,tp=0;const SQ={};[...H].sort((a,b)=>a.ts-b.ts).forEach((s,i)=>{SQ[s.id]=i+1});const ml=m=>{const g=L.filter(s=>new Date(s.ts).getFullYear()+"-"+new Date(s.ts).getMonth()==m);return g};
  L.forEach(s=>{const x=new Date(s.ts),m=x.getFullYear()+"-"+x.getMonth();
-  if(m!=cm){cm=m;const g=ml(m);h+=`<div class="mh"><span>${x.toLocaleDateString(LC(),{month:"long",year:"numeric"})}</span><span>${tn("n.session",g.length)} · ${fmt(g.reduce((a,b)=>a+(b.volume||0),0))} ${t("u.kg")}</span></div>`}
+  if(m!=cm){cm=m;const g=ml(m);h+=`<div class="mh" data-m="${p2(x.getMonth()+1)}"><span>${x.toLocaleDateString(LC(),{month:"long",year:"numeric"})}</span><span>${tn("n.session",g.length)} · ${fmt(g.reduce((a,b)=>a+(b.volume||0),0))} ${t("u.kg")}</span></div>`}
   const npr=s.ex.reduce((a,e,ei)=>a+Object.keys(pr.flags[s.id+"|"+ei]||{}).length,0);
-  const op=open.has(s.id),mo=x.toLocaleDateString(LC(),{month:"short"});
-   h+=`<article class="card sc c-${s.day}${op?" open":""}"><button class="sh" data-open="${esc(s.id)}" aria-expanded="${op}"><div class="dbx"><div><b>${x.getDate()}</b><small>${mo}</small></div></div><div class="shm"><b>${s.program?esc(s.program.dayName):dayN(s.day)}</b><div class="meta when">${dd(s.ts)} · ${tm(s.ts)}</div><div class="meta ctx">${s.program?esc(s.program.name)+" · ":""}${t("week.n",{n:s.week})} · ${esc(tph(s.phase))}</div></div><div class="pcs${s.pct>=100?" full":""}" style="--p:${s.pct}"><span>${s.pct}%</span></div><span class="xchev">${ic("down")}</span></button><div class="sst"><div><span>${t("stats.sets")}</span><b>${s.setsDone}<small>/${s.setsPlanned}</small></b></div><div><span>${t("stats.volume")}</span><b>${s.volume!=null?fmt(s.volume)+"<small>"+t("u.kg")+"</small>":"—"}</b></div><div><span>${t("st.time")}</span><b>${s.dur?fd(s.dur):"—"}</b></div><div><span>${t("st.exs")}</span><b>${s.ex.length}</b></div></div>${npr||s.editedAt?`<div class="chips">${npr?`<span class="badge">${ic("trophy")} ${npr} ${t("u.pr")}</span>`:""}${s.editedAt?`<span class="badge ed">${t("log.editedBadge")}</span>`:""}</div>`:""}${op?detail(s,pr):""}</article>`});
- return h}
+  tv+=s.volume||0;tp+=npr;const op=open.has(s.id),mo=x.toLocaleDateString(LC(),{month:"short"}),wdn=x.toLocaleDateString(LC(),{weekday:"short"}),gcl=e=>"g-"+String(e.g||"other").toLowerCase().replace(/[^a-z]/g,"");
+   h+=`<article class="card sc c-${s.day}${op?" open":""}"><button class="sh" data-open="${esc(s.id)}" aria-expanded="${op}"><div class="dbx"><div><b>${x.getDate()}</b><small>${mo}</small><em>${wdn}</em></div></div><div class="shm"><span class="sq">№${String(SQ[s.id]).padStart(3,"0")}</span><b>${s.program?esc(s.program.dayName):dayN(s.day)}</b><div class="meta when">${dd(s.ts)} · ${tm(s.ts)}</div><div class="meta ctx">${s.program?esc(s.program.name)+" · ":""}${t("week.n",{n:s.week})} · ${esc(tph(s.phase))}</div></div><div class="pcs${s.pct>=100?" full":""}" style="--p:${s.pct}"><span>${s.pct}%</span></div><span class="xchev">${ic("down")}</span></button><div class="xpv"><div class="gbar" aria-hidden="true">${s.ex.map(e=>`<i class="${gcl(e)}" style="flex:${Math.max(1,e.sets.filter(q=>q.d).length)}"></i>`).join("")}</div><p>${s.ex.slice(0,4).map(e=>esc(e.name)).join(" · ")}${s.ex.length>4?" …":""}</p></div><div class="sst"><div><span>${t("stats.sets")}</span><b>${s.setsDone}<small>/${s.setsPlanned}</small></b></div><div><span>${t("stats.volume")}</span><b>${s.volume!=null?fmt(s.volume)+"<small>"+t("u.kg")+"</small>":"—"}</b></div><div><span>${t("st.time")}</span><b>${s.dur?fd(s.dur):"—"}</b></div><div><span>${t("st.exs")}</span><b>${s.ex.length}</b></div></div>${npr||s.editedAt?`<div class="chips">${npr?`<span class="badge">${ic("trophy")} ${npr} ${t("u.pr")}</span>`:""}${s.editedAt?`<span class="badge ed">${t("log.editedBadge")}</span>`:""}</div>`:""}${op?detail(s,pr):""}</article>`});
+
+ return`<div class="lsum"><span>${tn("n.session",L.length)}</span><span>${fmt(tv)} ${t("u.kg")}</span>${tp?`<span>${ic("trophy")} ${tp} ${t("u.pr")}</span>`:""}</div>`+h}
 function logV(){return`<h2 class="pg">${t("log.title")}</h2><div class="filters"><div class="pills">${[["all",t("all")],...DAYK.map(k=>[k,dayN(k)]),...(H.some(s=>s.program)?[["custom",t("train.custom")]]:[])].map(([k,n])=>`<button class="${lf.day==k?"on":""}" data-lf="${k}">${n}</button>`).join("")}</div><input type="text" data-lq placeholder="${esc(t("log.search"))}" value="${esc(lf.q)}"></div><div id="loglist">${logList()}</div>`}
 
 /* ---- charts ---- */
@@ -3634,6 +4191,8 @@ function chartS(pts,o){o=o||{};if(!pts.length)return`<p class="empty">${t("chart
  ticks.forEach((v,k)=>{g+=`<line class="gl${k?"":" base"}" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${cf(v)}</text>`});
  const maxL=Math.max(2,Math.floor(iw/48)),step=Math.ceil(n/maxL);
  pts.forEach((p,i)=>{if((last-i)%step==0)g+=`<text class="xl${i==last?" cur":""}" x="${xs(i)}" y="${Hh-7}" text-anchor="${n>1&&i==0?"start":"middle"}">${esc(p.l)}</text>`});
+ if(n>1){const av=vs.reduce((a,b)=>a+b,0)/n;if(av>mn&&av<mx)g+=`<line class="avg" x1="${pl}" x2="${W-pr}" y1="${y(av)}" y2="${y(av)}"/><text class="avl" x="${pl+3}" y="${y(av)-4}" text-anchor="start">Ø ${cf(av)}</text>`;if(!bar&&vmax>0&&n>2)g+=`<line class="pkl" x1="${xs(pk)}" x2="${xs(pk)}" y1="${y(vmax)}" y2="${pt+ih}"/>`}
+ if(o.u)g+=`<text class="au" x="${pl-6}" y="${pt-11}" text-anchor="end">${esc(o.u.trim())}</text>`;
  const lab=(i,cls)=>{const v=pts[i].v;if(!(v>0))return"";return`<text class="vl ${cls}" x="${cl(xs(i))}" y="${y(v)-7}" text-anchor="middle">${cf(v)}</text>`};
  if(bar){const bw=Math.min(30,iw/n*.68),c=Math.min(5,bw/3);
   pts.forEach((p,i)=>{const x0=xs(i)-bw/2,x1=x0+bw,yt=y(p.v),yb=pt+ih,h=yb-yt,cc=Math.min(c,h),cls=i==last?"bl":i==pk&&vmax>0?"bk":"bp";
@@ -3695,16 +4254,16 @@ function statsV(){
   CH=(v,u,l,d)=>`<div class="vh"><b>${v}${u?`<small>${u}</small>`:""}</b><span>${l}</span>${d||""}</div>`,
   LG=(a,b)=>`<div class="lgd"><span><i class="k1"></i>${a}</span>${b?`<span><i class="k2"></i>${b}</span>`:""}</div>`,
   pkOf=a=>{const m=Math.max(...a);return m>0?m:null},
-  FT=(m,u)=>m==null?"":`<div class="chf"><span>${t("st.peak")} <b>${fmt(m)}${u?" "+u:""}</b></span></div>`,
+  FT=(m,u,a)=>m==null?"":`<div class="chf"><span>${t("st.peak")} <b>${fmt(m)}${u?" "+u:""}</b></span>${a&&a.length>1?`<span>Ø <b>${fmt(Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10)}${u?" "+u:""}</b></span><span>n <b>${a.length}</b></span>`:""}</div>`,
   wn=W.map(w=>w.n),wv=W.map(w=>w.vol),pvv=vp.map(p=>p.v),epv=ep.map(p=>p.v),
-  prCard=([n,r])=>{const nw=isNew(n),gk="g-"+String(grpOf(n)).toLowerCase().replace(/[^a-z]/g,"");
-   return`<article class="prc ${gk}${nw?" new":""}"><div class="prc-t"><h4>${esc(n)}</h4>${nw?'<span class="newb">'+t("stats.new")+'</span>':""}</div><div class="prc-m"><span class="prc-l">${ic("trophy")}${t("stats.heaviest")}</span><b>${r.w.w}<small>${t("u.kg")}</small><i>× ${r.w.r}</i></b><time>${dd(r.w.ts)}</time></div><div class="prc-s"><div><span>${t("stats.mostReps")}</span>${r.r?`<b>${r.r.r}<small>@ ${r.r.w} ${t("u.kg")}</small></b><time>${dd(r.r.ts)}</time>`:"<b>—</b>"}</div><div><span>${t("met.e")}</span>${r.e?`<b>${fmt(r.e.v)}<small>${t("u.kg")}</small></b><time>${dd(r.e.ts)}</time>`:"<b>—</b>"}</div></div></article>`},
+  prCard=([n,r],pi)=>{const nw=isNew(n),gk="g-"+String(grpOf(n)).toLowerCase().replace(/[^a-z]/g,"");
+   return`<article class="prc ${gk}${pi==0?" ft":" cm"}${nw?" new":""}"><div class="prc-id">№ ${p2(pi+1)}<i>/</i>${esc(tg(grpOf(n)))}</div><div class="prc-t"><h4>${esc(n)}</h4>${nw?'<span class="newb">'+t("stats.new")+'</span>':""}</div><div class="prc-m"><span class="prc-l">${ic("trophy")}${t("stats.heaviest")}</span><b>${r.w.w}<small>${t("u.kg")}</small><i>× ${r.w.r}</i></b><time>${dd(r.w.ts)}</time><em class="prc-d">D+${Math.max(0,Math.floor((now-r.w.ts)/864e5))}</em></div><div class="prc-s"><div><span>${t("stats.mostReps")}</span>${r.r?`<b>${r.r.r}<small>@ ${r.r.w} ${t("u.kg")}</small></b><time>${dd(r.r.ts)}</time>`:"<b>—</b>"}</div><div><span>${t("met.e")}</span>${r.e?`<b>${fmt(r.e.v)}<small>${t("u.kg")}</small></b><time>${dd(r.e.ts)}</time>`:"<b>—</b>"}</div></div></article>`},
   wr8=[...W].reverse().slice(0,8),wvm=Math.max(1,...wr8.map(w=>w.vol));
  return`<h2 class="pg">${t("stats.title")}</h2>${trainingCalendar()}${H.length?'':`<div class="card pad empty">${t("stats.noData")}</div>`}<div class="tiles t1">${T_(H.length,t("stats.t1"))}${T_(fmt(sets),t("stats.t2"))}${T_(fmt(vol)+"<small>"+t("u.kg")+"</small>",t("stats.t3"))}${T_(fmt(avg4),t("stats.t4"))}${T_(H.length?Math.round(pcs/H.length)+"%":"—",t("stats.t5"))}${T_(dn?fd(dur/dn):"—",t("stats.t6")+(dn?` (${dn})`:""))}</div>
- <h3 class="sec">${t("stats.sPerWk")}</h3><div class="card pad stc">${H.length?CH(fmt(wn[11]),"",t("st.thisWk"),pctD(wn[11],wn[10]))+chartS(W.map(w=>({l:sd(w.a),v:w.n})),{kind:"bar",t:t("stats.sPerWk")})+LG(t("st.thisWk"),t("st.earlier"))+FT(pkOf(wn)):`<p class="empty">${t("stats.noSess")}</p>`}</div>
- <h3 class="sec">${t("stats.vPerWk")}</h3><div class="card pad stc">${H.length?CH(fmt(Math.round(wv[11])),t("u.kg"),t("st.thisWk"),pctD(wv[11],wv[10]))+chartS(W.map(w=>({l:sd(w.a),v:w.vol})),{kind:"bar",u:" kg",t:t("stats.vPerWkT")})+LG(t("st.thisWk"),t("st.earlier"))+FT(pkOf(wv),t("u.kg")):`<p class="empty">${t("stats.noSess")}</p>`}</div>
- <h3 class="sec">${t("stats.vPerSess")}</h3><div class="card pad stc">${vp.length?CH(fmt(Math.round(pvv[pvv.length-1])),t("u.kg"),t("st.lastSess"),pvv.length>1?pctD(pvv[pvv.length-1],pvv[pvv.length-2]):""):""}${chartS(vp,{u:" kg",t:t("stats.vPerSessT")})}${vp.length?LG(t("st.latest"),t("st.earlier"))+FT(pkOf(pvv),t("u.kg")):""}<p class="meta">${t("stats.vPerSessN")}</p></div>
- <h3 class="sec">${t("stats.prog")}</h3><div class="card pad stc">${names.length?`<div class="sel"><select data-ex>${names.map(n=>`<option ${n==exSel?"selected":""}>${esc(n)}</option>`).join("")}</select><select data-met style="flex:0 0 130px">${Object.entries(MET).map(([k,v])=>`<option value="${k}" ${k==exMet?"selected":""}>${v[0]}</option>`).join("")}</select></div>${ep.length?CH(fmt(epv[epv.length-1]),t("u.kg"),MET[exMet][0],epv.length>1?kgD(epv[epv.length-1],epv[epv.length-2]):""):""}${chartS(ep,{u:" kg",t:exSel})}${ep.length?LG(t("st.latest"),t("st.earlier"))+FT(pkOf(epv),t("u.kg")):""}<p class="meta">${t("stats.progN",{m:MET[exMet][0],s:tn("n.session",prog[exSel].length)})}${exMet=="e"?" "+t("stats.epley"):""}</p>`:`<p class="empty">${t("stats.progEmpty")}</p>`}</div>
+ <h3 class="sec">${t("stats.sPerWk")}</h3><div class="card pad stc">${H.length?CH(fmt(wn[11]),"",t("st.thisWk"),pctD(wn[11],wn[10])+`<em class="cmp">Ø4 · ${fmt(avg4)}</em>`)+chartS(W.map(w=>({l:sd(w.a),v:w.n})),{kind:"bar",t:t("stats.sPerWk")})+LG(t("st.thisWk"),t("st.earlier"))+FT(pkOf(wn),"",wn):`<p class="empty">${t("stats.noSess")}</p>`}</div>
+ <h3 class="sec">${t("stats.vPerWk")}</h3><div class="card pad stc">${H.length?CH(fmt(Math.round(wv[11])),t("u.kg"),t("st.thisWk"),pctD(wv[11],wv[10])+`<em class="cmp">Ø4 · ${fmt(Math.round(wv.slice(-4).reduce((a,b)=>a+b,0)/4))}</em>`)+chartS(W.map(w=>({l:sd(w.a),v:w.vol})),{kind:"bar",u:" kg",t:t("stats.vPerWkT")})+LG(t("st.thisWk"),t("st.earlier"))+FT(pkOf(wv),t("u.kg"),wv):`<p class="empty">${t("stats.noSess")}</p>`}</div>
+ <h3 class="sec">${t("stats.vPerSess")}</h3><div class="card pad stc">${vp.length?CH(fmt(Math.round(pvv[pvv.length-1])),t("u.kg"),t("st.lastSess"),pvv.length>1?pctD(pvv[pvv.length-1],pvv[pvv.length-2]):""):""}${chartS(vp,{u:" kg",t:t("stats.vPerSessT")})}${vp.length?LG(t("st.latest"),t("st.earlier"))+FT(pkOf(pvv),t("u.kg"),pvv):""}<p class="meta">${t("stats.vPerSessN")}</p></div>
+ <h3 class="sec">${t("stats.prog")}</h3><div class="card pad stc">${names.length?`<div class="sel"><select data-ex>${names.map(n=>`<option ${n==exSel?"selected":""}>${esc(n)}</option>`).join("")}</select><select data-met style="flex:0 0 130px">${Object.entries(MET).map(([k,v])=>`<option value="${k}" ${k==exMet?"selected":""}>${v[0]}</option>`).join("")}</select></div>${ep.length?CH(fmt(epv[epv.length-1]),t("u.kg"),MET[exMet][0],epv.length>1?kgD(epv[epv.length-1],epv[epv.length-2]):""):""}${chartS(ep,{u:" kg",t:exSel})}${ep.length?LG(t("st.latest"),t("st.earlier"))+FT(pkOf(epv),t("u.kg"),epv):""}<p class="meta">${t("stats.progN",{m:MET[exMet][0],s:tn("n.session",prog[exSel].length)})}${exMet=="e"?" "+t("stats.epley"):""}</p>`:`<p class="empty">${t("stats.progEmpty")}</p>`}</div>
  <h3 class="sec">${t("stats.prs")}</h3>${rows.length?`<div class="prg">${rows.map(prCard).join("")}</div><p class="meta prn">${t("stats.prNote")}</p>`:`<div class="card pad"><p class="empty">${t("stats.noPR")}</p><p class="meta">${t("stats.prNote")}</p></div>`}
  <h3 class="sec">${t("stats.weekly")}</h3><div class="card pad tw"><table class="st-t"><tr><th>${t("stats.weekOf")}</th><th class="r">${t("stats.sessions")}</th><th class="r">${t("stats.sets")}</th><th class="r">${t("stats.volume")}</th></tr>${wr8.map((w,i)=>`<tr class="${i==0?"cur":""}${w.n?"":" z"}"><td>${dd(w.a).replace(/^\w+, /,"")}</td><td class="r">${w.n}</td><td class="r">${w.sets}</td><td class="r vc"><i style="--w:${Math.round(w.vol/wvm*100)}%"></i><span>${fmt(w.vol)} kg</span></td></tr>`).join("")}</table></div>
  <h3 class="sec">${t("stats.monthly")}</h3><div class="card pad tw">${Object.keys(M).length?`<table class="st-t"><tr><th>${t("stats.month")}</th><th class="r">${t("stats.sessions")}</th><th class="r">${t("stats.sets")}</th><th class="r">${t("stats.volume")}</th><th class="r">${t("stats.avgDone")}</th></tr>${Object.values(M).reverse().map((m,i)=>`<tr class="${i==0?"cur":""}"><td>${m.l}</td><td class="r">${m.n}</td><td class="r">${m.sets}</td><td class="r">${fmt(m.vol)} kg</td><td class="r">${Math.round(m.pc/m.n)}%</td></tr>`).join("")}</table>`:`<p class="empty">${t("stats.nothing")}</p>`}</div>
@@ -3725,9 +4284,9 @@ function home(){
 const mo=mon(Date.now()),LT=["M","T","W","T","F","S","S"];
  const strip=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mo+i*864e5),dow=d.getDay(),se=H.find(x=>new Date(x.ts).toDateString()==d.toDateString()),sc=useC?undefined:SCHED[dow],k=se?se.day:sc,cl=`wd ${k?"c-"+k:""} ${se?"done":sc?"sch":""} ${d.toDateString()==now.toDateString()?"today":""}`,cu=se&&se.program,inn=`<small>${dowN((i+1)%7)}</small><b>${d.getDate()}</b><em${cu?' style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%"':""}>${cu?esc(se.program.dayName):k?dayN(k):""}</em>`;return se?`<button class="${cl}" data-golog="${esc(se.id)}" aria-label="${t("home.sessAria",{d:cu?esc(se.program.dayName):dayN(k),date:dd(d)})}">${inn}</button>`:`<div class="${cl}">${inn}</div>`}).join("");
  const wkW=[7,6,5,4,3,2,1,0].map(i=>{const a=mon(Date.now())-i*7*864e5;return Math.min(3,H.filter(s=>s.ts>=a&&s.ts<a+7*864e5).length)});
- let h1=`<section class="hh d-hh" data-n="${String(now.getDate()).padStart(2,"0")}"><div class="kick">${dowL(now.getDay())} · ${now.toLocaleDateString(LC(),{day:"numeric",month:"long"})}</div><h2${nm?' class="has"':""}><span class="gt">${greet}</span>${nm?`<span class="nm">${esc(nm)}</span>`:""}</h2><p>${q}</p><div class="hh-w"><b>${t("home.wAbbr")}${w}</b><span>${esc(p[0])}</span></div></section>`;
+ let h1=`<section class="hh d-hh" data-n="${String(now.getDate()).padStart(2,"0")}"><div class="kick">${dowL(now.getDay())} · ${now.toLocaleDateString(LC(),{day:"numeric",month:"long"})}</div><h2${nm?' class="has"':""}><span class="gt">${greet}</span>${nm?`<span class="nm">${esc(nm)}</span>`:""}</h2><p>${q}</p><div class="hh-w"><b>${t("home.wAbbr")}${w}</b><span>${esc(p[0])}</span></div><div class="hh-pos" aria-hidden="true"><span>${t("home.wAbbr")}01</span><div class="hp-b">${Array.from({length:12},(_,i)=>`<i class="${i+1==w?"cur":H.some(s=>s.week==i+1)?"on":""}"></i>`).join("")}</div><span>${t("home.wAbbr")}12</span></div></section>`;
  const WKP=`<section class="wkp d-wk"><div class="wkp-h"><div class="wkp-n"><b>${wkN}</b><small>/3</small></div><div class="wkp-t"><span>${t("home.thisWeek")}</span><em>${t("home.sessWk")}</em></div><div class="wkp-g" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<wkN?"on":""}"></i>`).join("")}</div></div><div class="wkstrip" aria-label="${esc(t("home.thisWeek"))}">${strip}</div><div class="wkp-f"><div class="wkp-s"><span>${t("home.sPerWk")}</span>${sk>1?`<b>${t("home.streak",{n:sk})}</b>`:""}</div><div class="wkp-b" aria-hidden="true">${wkW.map((c,i)=>`<i class="${i==7?"cur":""}" style="--h:${c/3}"></i>`).join("")}</div></div></section>`;
- const tc=(d,title,kick)=>{const L=slots(w,d),st=wstat(w,d);return`<section class="card today c-${d}" data-g="${dayN(d)}"><div class="tbig"><b>${st.t}</b><span>${t("u.sets")}</span></div><div class="kick">${kick}</div><h2>${title}</h2><div class="meta">${t("week.n",{n:w})} · ${esc(p[0])} · ${tn("n.exercise",L.length)} · ${tn("home.setsPlanned",st.t)}</div><div class="xl">${L.map(x=>`<div><b style="font-weight:600;font-family:Inter">${esc(x.name)}</b><span>${iso(x.planned+" × "+esc(x.rng))}</span></div>`).join("")}</div>`};
+ const tc=(d,title,kick)=>{const L=slots(w,d),st=wstat(w,d);return`<section class="card today c-${d}" data-g="${dayN(d)}"><div class="tbig"><b>${st.t}</b><span>${t("u.sets")}</span></div><div class="kick">${kick}</div><h2>${title}</h2><div class="meta">${t("week.n",{n:w})} · ${esc(p[0])} · ${tn("n.exercise",L.length)} · ${tn("home.setsPlanned",st.t)}</div>${st.dn>0?`<div class="tl" role="img" aria-label="${st.dn}/${st.t}">${Array.from({length:Math.min(st.t,40)},(_,i)=>`<i class="${i<st.dn?"on":""}"></i>`).join("")}<b>${st.dn}<small>/${st.t}</small></b></div>`:""}<div class="xl">${L.map(x=>`<div><b style="font-weight:600;font-family:Inter">${esc(x.name)}</b><span>${iso(x.planned+" × "+esc(x.rng))}</span></div>`).join("")}</div>`};
  let T="";
  if(useC){const ds=(()=>{try{return F().trainingDays(cp.id)}catch(e){return[]}})(),n1=(n,w)=>tn("n."+w,n),nx=ds.reduce((a,d)=>a+(d.exerciseCount||0),0);
   T+=`<section class="card today cpv c-${aw&&aw.day?aw.day:A.day||"pull"}" data-g="${t("train.custom")}" data-active-routine="1" ><div class="tbig"><b>${ds.length}</b><span>${t(ds.length==1?"u.day":"u.days")}</span></div><div class="kick">${aw?'<i class="live"></i>':""}${t("home.routine")}${aw?" · "+t("home.inProg"):""}</div><h2>${esc(cp.name)}</h2><div class="meta">${aw?esc(aw.dayName)+" · "+t("week.n",{n:esc(aw.wk)})+" · ":""}${t("home.planned",{n:n1(nx,"exercise")})}</div><div class="xl">${ds.length?ds.map(d=>`<div class="${d.exerciseCount?"":"cpv-e"}"><b>${esc(d.name)}</b><span>${d.exerciseCount?n1(d.exerciseCount,"exercise"):t("home.empty")}</span></div>`).join(""):`<div class="cpv-e"><b>${t("home.noDays")}</b><span>${t("home.addInProg")}</span></div>`}</div><button class="cta" data-tab="train">${ic("train")} ${aw?t("home.continue"):t("home.open")}</button><div class="cpv-row"><button data-mp="openprog">${t("home.viewProg")}</button><button data-mp="builtin">${t("prog.useBuiltin")}</button></div></section>`}
@@ -3742,10 +4301,11 @@ const mo=mon(Date.now()),LT=["M","T","W","T","F","S","S"];
  const v7=H.filter(s=>s.ts>now_-7*864e5).reduce((a,s)=>a+(s.volume||0),0),vp7=H.filter(s=>s.ts<=now_-7*864e5&&s.ts>now_-14*864e5).reduce((a,s)=>a+(s.volume||0),0);
  const T_=(v,l)=>`<div class="card tile"><b>${v}</b><span>${l}</span></div>`,prs=recentPRs(3),vpts=[...H].sort((a,b)=>a.ts-b.ts).filter(s=>s.volume!=null).slice(-8).map(s=>({l:sd(s.ts),v:s.volume}));
  const lastV=vpts.length?vpts[vpts.length-1].v:null,pv=vpts.length>1?vpts[vpts.length-2].v:null;
- const WALL=`<section class="d-wall"><h3 class="sec">${t("home.overview")}</h3><div class="wall"><div class="wc"><span class="lb">${t("home.consistency")}</span><b class="big">${cons}<small>%</small></b><div><div class="segs">${Array.from({length:12},(_,i)=>`<i class="${i<Math.min(12,r28)?"on":""}"></i>`).join("")}</div><span class="lb" style="display:block;margin-top:8px">${t("home.of12",{n:r28})}</span></div></div><div class="ws2"><div><b>${H.length}</b><span>${t("cal.workouts")}</span></div><div><b>${fmt(sets)}</b><span>${t("stats.sets")}</span></div></div><div class="wr"><div><b>${fmt(v7)}<small>kg</small></b><span>${t("home.vol7")}${vp7>0?` <em class="${v7>=vp7?"up":"dnn"}">${v7>=vp7?"▲":"▼"}${Math.abs(Math.round((v7-vp7)/vp7*100))}%</em>`:""}</span></div><div><b>${fmt(Math.round(r28/4*10)/10)}</b><span>${t("home.sPerWk")}</span></div><div><b>${t("home.wAbbr")}${w}</b><span>${esc(p[0])}</span></div></div></div></section>`;
- const VOL=`<section class="d-vol"><h3 class="sec">${t("home.volTrend")}</h3><div class="card pad vcard">${vpts.length>1?`<div class="vh"><b>${fmt(Math.round(lastV))}<small>kg</small></b><span>${t("stats.vPerSessT")}</span>${pv>0?`<em class="${lastV>=pv?"up":"dnn"}">${lastV>=pv?"▲":"▼"}${Math.abs(Math.round((lastV-pv)/pv*100))}%</em>`:""}</div>`+chart(vpts,{u:" kg",t:t("stats.vPerSessT")}):`<p class="empty">${t("home.volEmpty")}</p>`}</div></section>`;
- const PRS=`<section class="d-pr"><h3 class="sec">${t("home.recent")}</h3>${prs.length?`<div class="recs">${prs.map(p=>`<div class="rec1"><div><span>${esc(p.n)}</span><em>${dd(p.ts)}</em></div><b>${p.w}<small>kg ×</small>${p.r}</b></div>`).join("")}</div>`:`<div class="card pad lempty">${ic("trophy")}<b>${t("home.noRec")}</b><p class="meta">${t("home.noRecP")}</p></div>`}<button class="lnk" style="color:var(--brand)" data-tab="stats">${t("home.allRec")}</button></section>`;
- const ACT=`<section class="d-act"><h3 class="sec">${t("home.activity")}</h3><div class="rlist">${S.slice(0,5).map(s=>{const x=new Date(s.ts);return`<button class="ra c-${s.day}" data-golog="${esc(s.id)}"><div class="dbx"><div><b>${x.getDate()}</b><small>${x.toLocaleDateString(LC(),{month:"short"})}</small></div></div><div class="shm"><b>${s.program?esc(s.program.dayName):dayN(s.day)}</b> <span class="meta">${s.program?esc(s.program.name)+" · ":""}${t("week.n",{n:s.week})}</span><div class="meta">${tn("n.exercise",s.ex.length)} · ${tn("n.set",s.setsDone)}${s.dur?" · "+fd(s.dur):""}${s.volume!=null?" · "+fmt(s.volume)+" "+t("u.kg"):""}</div></div><div class="pbar" style="--p:${s.pct}"><span>${s.pct}%</span><i></i></div></button>`}).join("")}</div><button class="lnk" style="color:var(--brand)" data-tab="log">${t("home.allHist")}</button></section>`;
+ const WALL=`<section class="d-wall"><h3 class="sec">${t("home.overview")}<span class="sa">${sd(now_-28*864e5)} → ${sd(now_)}</span></h3><div class="wall"><div class="wc"><i class="wc-tx" aria-hidden="true"></i><span class="lb">${t("home.consistency")}</span><b class="big">${cons}<small>%</small></b><div><div class="segs">${Array.from({length:12},(_,i)=>`<i class="${i<Math.min(12,r28)?"on":""}"></i>`).join("")}</div><span class="lb" style="display:block;margin-top:8px">${t("home.of12",{n:r28})}</span></div></div><div class="ws2"><div><b>${H.length}</b><span>${t("cal.workouts")}</span></div><div><b>${fmt(sets)}</b><span>${t("stats.sets")}</span></div></div><div class="wr"><div><b>${fmt(v7)}<small>kg</small></b><span>${t("home.vol7")}${vp7>0?` <em class="${v7>=vp7?"up":"dnn"}">${v7>=vp7?"▲":"▼"}${Math.abs(Math.round((v7-vp7)/vp7*100))}%</em>`:""}</span></div><div><b>${fmt(Math.round(r28/4*10)/10)}</b><span>${t("home.sPerWk")}</span></div><div><b>${t("home.wAbbr")}${w}</b><span>${esc(p[0])}</span></div></div></div></section>`;
+ const vv=vpts.map(x=>x.v),vpk=Math.max(...vv),vlo=Math.min(...vv),vav=vv.reduce((a,b)=>a+b,0)/(vv.length||1),VA=vpts.length>1?`<div class="vann"><div class="pk"><span class="g" aria-hidden="true">▲</span><b>${fmt(Math.round(vpk))}</b></div><div><span class="g" aria-hidden="true">≈</span><b>${fmt(Math.round(vav))}</b></div><div class="lo"><span class="g" aria-hidden="true">▼</span><b>${fmt(Math.round(vlo))}</b></div><div class="vn"><span class="g">${t("cal.workouts")}</span><b>${vpts.length}</b></div></div>`:"";
+ const VOL=`<section class="d-vol"><h3 class="sec">${t("home.volTrend")}${vpts.length>1?`<span class="sa">${vpts[0].l} → ${vpts[vpts.length-1].l}</span>`:""}</h3><div class="card pad vcard">${vpts.length>1?`<div class="vh"><b>${fmt(Math.round(lastV))}<small>kg</small></b><span>${t("stats.vPerSessT")}</span>${pv>0?`<em class="${lastV>=pv?"up":"dnn"}">${lastV>=pv?"▲":"▼"}${Math.abs(Math.round((lastV-pv)/pv*100))}%</em>`:""}</div>`+chart(vpts,{u:" kg",t:t("stats.vPerSessT")})+VA:`<p class="empty">${t("home.volEmpty")}</p>`}</div></section>`;
+ const PRS=`<section class="d-pr"><h3 class="sec">${t("home.recent")}${prs.length?`<span class="sa">${String(prs.length).padStart(2,"0")}</span>`:""}</h3>${prs.length?`<div class="recs">${prs.map(p=>`<div class="rec1"><div><span>${esc(p.n)}</span><em>${dd(p.ts)}</em></div><b>${p.w}<small>kg ×</small>${p.r}</b></div>`).join("")}</div>`:`<div class="card pad lempty">${ic("trophy")}<b>${t("home.noRec")}</b><p class="meta">${t("home.noRecP")}</p></div>`}<button class="lnk" style="color:var(--brand)" data-tab="stats">${t("home.allRec")}</button></section>`;
+ const ACT=`<section class="d-act"><h3 class="sec">${t("home.activity")}<span class="sa">${Math.min(5,S.length)}/${S.length}</span></h3><div class="rlist">${S.slice(0,5).map(s=>{const x=new Date(s.ts);return`<button class="ra c-${s.day}" data-golog="${esc(s.id)}"><div class="dbx"><div><b>${x.getDate()}</b><small>${x.toLocaleDateString(LC(),{month:"short"})}</small></div></div><div class="shm"><b>${s.program?esc(s.program.dayName):dayN(s.day)}</b> <span class="meta">${s.program?esc(s.program.name)+" · ":""}${t("week.n",{n:s.week})}</span><div class="meta">${tn("n.exercise",s.ex.length)} · ${tn("n.set",s.setsDone)}${s.dur?" · "+fd(s.dur):""}${s.volume!=null?" · "+fmt(s.volume)+" "+t("u.kg"):""}</div></div><div class="pbar" style="--p:${s.pct}"><span>${s.pct}%</span><i></i></div></button>`}).join("")}</div><button class="lnk" style="color:var(--brand)" data-tab="log">${t("home.allHist")}</button></section>`;
  return DB(h1,tw,WKP,WALL,VOL,PRS,ACT)}
 
 /* ---- PROGRAM ---- */
@@ -3756,7 +4316,7 @@ function planV(){pw=pw||A.wk;pd=pd||A.day;
  if(ps=="guide")return h+guide();
  if(ps=="days"){const p=phase(pw);
   h+=`<div class="wks" style="display:flex">${Array.from({length:12},(_,i)=>`<button class="${pw==i+1?"on":""} ${A.wk==i+1?"has":""}" data-pwk="${i+1}" data-keep="1" aria-label="${t("week.n",{n:i+1})}">${i+1}</button>`).join("")}</div><div class="seg">${DAYK.map(k=>`<button class="c-${k} ${pd==k?"on":""}" data-pday="${k}">${dayN(k)}<small>${dowS(k=="pull"?1:k=="push"?3:4)}</small></button>`).join("")}</div>
-  <div class="ph ${pw==A.wk?"cur":""}"><b>${t("week.n",{n:pw})} · ${phD(pw)[0]}${pw==A.wk?" · "+t("prog.current"):""}</b><span>${phD(pw)[1]}</span></div><div class="card pad c-${pd}">${EX[pd].map((e,i)=>`<details class="pd"><summary><div><b style="font-size:15px">${i+1}. ${esc(e[0])}</b><div class="meta">${esc(exF(pd,i,"mus"))}</div></div><div style="text-align:end;white-space:nowrap"><b style="color:var(--ac)">${iso(nSets(e,pw)+" × "+esc(e[2]))}</b><div class="meta">${t("prog.rest",{r:restStr(e[3])})}</div></div></summary><p><b>${t("train.start")}:</b> ${esc(exF(pd,i,"start"))}</p><p><b>${t("train.how")}:</b> ${esc(exF(pd,i,"how"))}</p><p><b>${t("train.noEquip")}</b> ${esc(exF(pd,i,"alt"))}</p></details>`).join("")}</div>
+  <div class="ph ${pw==A.wk?"cur":""}"><b>${t("week.n",{n:pw})} · ${phD(pw)[0]}${pw==A.wk?" · "+t("prog.current"):""}</b><span>${phD(pw)[1]}</span></div><div class="card pad c-${pd}">${EX[pd].map((e,i)=>`<details class="pd"><summary><span class="pn">${p2(i+1)}</span><div><b>${esc(e[0])}</b><div class="meta">${esc(exF(pd,i,"mus"))}</div></div><div style="text-align:end;white-space:nowrap"><b style="color:var(--ac)">${iso(nSets(e,pw)+" × "+esc(e[2]))}</b><div class="meta">${t("prog.rest",{r:restStr(e[3])})}</div></div></summary><p><b>${t("train.start")}:</b> ${esc(exF(pd,i,"start"))}</p><p><b>${t("train.how")}:</b> ${esc(exF(pd,i,"how"))}</p><p><b>${t("train.noEquip")}</b> ${esc(exF(pd,i,"alt"))}</p></details>`).join("")}</div>
   <button class="cta c-${pd}" style="margin-top:12px" data-ptrain="1">${ic("train")} ${t("prog.openWk",{w:pw,d:dayN(pd).toUpperCase()})}</button>`;return h}
  const rows=Array.from({length:12},(_,i)=>{const w=i+1,c=H.filter(s=>s.week==w).length;return`<tr class="go" data-pwk="${w}"><td><b>${w}</b>${A.wk==w?' <span class="newb" style="background:var(--brand)">'+t("prog.now")+'</span>':""}</td><td>${phD(w)[0]}</td><td>${w<=3?"2":w<=5?"2–3":w==12?t("prog.half"):t("prog.full")}</td><td>${c}/3<div class="bar2"><i style="width:${Math.min(100,c/3*100)}%"></i></div></td></tr>`}).join("");
  return h+`<div class="dc">${DAYK.map(k=>`<button class="c-${k}" data-pday="${k}" data-ps="days">${ic("train")}<b>${dayN(k)}</b><span>${DAYN[k]} · ${tn("n.exercise",EX[k].length)}</span><span>${FOCUS[k]}</span></button>`).join("")}</div>
@@ -4175,7 +4735,7 @@ function libUpd(){const c=$("libchips");if(!c)return render(true);c.innerHTML=li
 function libV(){fxT();const chips=libChips(),list=libList();let h=`<div class="lsearch">${ic("search")}<input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-fxq placeholder="${esc(t("lib.searchPh"))}" value="${esc(FX.q)}" aria-label="${esc(t("lib.searchAria"))}"><button class="ib sm" data-fx="lq0" ${FX.q?"":"hidden"} aria-label="${esc(t("lib.clearSearch"))}">${ic("x")}</button></div><div class="gchips" id="libchips" role="group" aria-label="${esc(t("lib.muscleGroup"))}">${chips}</div><div class="lbar"><span class="meta" id="libcount">${esc(libCnt())}</span><button class="lnk" data-fx="lf">${ic("plus")} ${FX.form?t("lib.closeForm"):t("train.addEx")}</button></div>`;
  if(FX.form){const e=obj(T.lib[FX.form]),nm=FX.form===1?"":FX.form;h+=`<div class="card pad" id="libform" style="margin:6px 0 10px"><div class="fg"><label>${t("lib.fName")}<input id="fxen" value="${esc(nm||FX.pre||"")}" ${nm?"readonly":""}></label><label>${t("ed.group")}<input id="fxeg" list="fxgl" value="${esc(tg(e.g||(nm?fg(nm):"")))}"><datalist id="fxgl">${GROUPS.map(g=>`<option value="${esc(tg(g))}">`).join("")}</datalist></label><label>${t("lib.fEq")}<input id="fxee" value="${esc(e.eq||"")}"></label><label>${t("lib.fPrim")}<input id="fxem" value="${esc(e.mus||inf(nm).mus||"")}"></label><label>${t("lib.fSec")}<input id="fxes" value="${esc(e.sec||"")}"></label><label class="full">${t("lib.cues")}<textarea rows="2" id="fxec">${esc(e.how||"")}</textarea></label><label class="full">${t("lib.fAlt")}<input id="fxea" value="${esc(e.alt||"")}"></label></div><button class="btn pri" data-fx="le" style="margin-top:10px">${t("lib.fSave")}</button></div>`}
  return h+`<div id="libres">${list}</div>`}
-function coachV(){const S=[["next",t("coach.tNext")],["body",t("coach.tBody")],["rec",t("coach.tRec")],["lib",t("coach.tLib")]];return`<h2 class="pg pg-coach">${t("coach.title")}</h2><div class="subt">${S.map(([k,n])=>`<button class="${FX.tab==k?"on":""}" data-fx="tab" data-k="${k}">${n}</button>`).join("")}</div>${({next:nextV,body:bodyV,rec:recV,lib:libV})[FX.tab]()}`}
+function coachV(){const S=[["next",t("coach.tNext")],["body",t("coach.tBody")],["rec",t("coach.tRec")],["lib",t("coach.tLib")]];return`<h2 class="pg pg-coach">${t("coach.title")}</h2><div class="subt">${S.map(([k,n],i)=>`<button class="${FX.tab==k?"on":""}" data-fx="tab" data-k="${k}"><i class="ti">0${i+1}</i>${n}</button>`).join("")}</div><div class="cx-k" aria-hidden="true"><span>0${Math.max(0,S.findIndex(x=>x[0]==FX.tab))+1} / 0${S.length}</span><span>${S[Math.max(0,S.findIndex(x=>x[0]==FX.tab))][1]}</span><i></i></div>${({next:nextV,body:bodyV,rec:recV,lib:libV})[FX.tab]()}`}
 const val=(id,a,b)=>{const x=num(($(id)||{}).value);return x!=null&&x>=a&&x<=b?x:null},sv=(m)=>{if(saveT()){toast(m,"ok");render(true);return true}toast(t("coach.saveFail"),"err");return false};
 const dOK=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")&&Date.parse(d)<Date.now()+864e5;
 function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72))};im.onerror=()=>toast(t("coach.imgFail"),"err");im.src=r.result};r.readAsDataURL(f)}
@@ -4432,7 +4992,7 @@ function progDaysV(p){pw=pw||A.wk;const d=p.days.find(x=>x.id===pcd)||p.days[0];
  h+=`<div class="c-pull"><div class="seg cpv-days">${p.days.map(x=>`<button class="${x===d?"on":""}${x.exercises.length?"":" cpv-e"}" data-pcd="${esc(x.id)}"><span class="dn">${esc(x.name)}</span><small>${dayMeta(x)}</small></button>`).join("")}</div></div><div class="ph ${pw==A.wk?"cur":""}"><b>${t("week.n",{n:pw})}${pw==A.wk?" · "+t("prog.current"):""} · ${esc(d.name)}</b></div>`;
  if(d.type=="rest")return h+`<div class="card pad"><b>${t("pf.restDay")}</b><p class="meta">${t("mp.noWorkout")}</p></div>`;
  if(!d.exercises.length)return h+`<p class="note">${t("mp.dayNoEx")}</p>`;
- return h+`<div class="card pad c-pull">${d.exercises.map((e,i)=>`<div class="pd" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0"><div style="min-width:0"><b>${i+1}. ${esc(e.name)}</b>${e.notes?`<div class="meta" style="white-space:pre-wrap">${esc(e.notes)}</div>`:""}</div><div style="text-align:end;white-space:nowrap"><b style="color:var(--ac)">${iso(e.sets+" × "+(e.repMin==e.repMax?e.repMin:e.repMin+"–"+e.repMax))}</b><div class="meta">${e.targetWeight!=null?e.targetWeight+" "+t("u.kg")+" · ":""}${t("prog.rest",{r:secs(e.restSec)})}</div></div></div>`).join("")}</div><button class="cta c-pull" style="margin-top:12px" data-mp="pgo" data-mpp="${esc(p.id)}" data-mpd="${esc(d.id)}">${ic("train")} ${t("mp.openWk",{w:pw})}</button>`}
+ return h+`<div class="card pad c-pull">${d.exercises.map((e,i)=>`<div class="pd pdx"><span class="pn">${p2(i+1)}</span><div style="min-width:0"><b>${esc(e.name)}</b>${e.notes?`<div class="meta" style="white-space:pre-wrap">${esc(e.notes)}</div>`:""}</div><div style="text-align:end;white-space:nowrap"><b style="color:var(--ac)">${iso(e.sets+" × "+(e.repMin==e.repMax?e.repMin:e.repMin+"–"+e.repMax))}</b><div class="meta">${e.targetWeight!=null?e.targetWeight+" "+t("u.kg")+" · ":""}${t("prog.rest",{r:secs(e.restSec)})}</div></div></div>`).join("")}</div><button class="cta c-pull" style="margin-top:12px" data-mp="pgo" data-mpp="${esc(p.id)}" data-mpd="${esc(d.id)}">${ic("train")} ${t("mp.openWk",{w:pw})}</button>`}
 /* load the shown day for the shown week; if it is already the live workout, just return to it */
 async function openDay(pid,did){const aw=F().activeWorkout();
  if(aw&&aw.programId===pid&&aw.dayId===did&&aw.wk==pw){wk=A.wk=aw.wk;day=A.day=aw.day;saveA(1);tab="train";render();return}
