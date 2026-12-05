@@ -134,11 +134,22 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}
 nav{position:fixed;inset-inline-start:0;inset-inline-end:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(7,1fr);background:var(--bg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;border-inline-start:1px solid var(--ln);border-inline-end:1px solid var(--ln)}
 nav button{background:none;border:0;padding:9px 0 8px;font:600 10.5px Inter;color:var(--mu);cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;letter-spacing:.02em}
 nav button.on{color:var(--tx)}nav button.on .ic{color:var(--brand)}
-#timer{position:fixed;inset-inline-start:10px;inset-inline-end:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:6;max-width:620px;margin:0 auto;background:color-mix(in srgb,var(--sf) 97%,transparent);border:1px solid var(--brand);border-radius:16px;display:none;align-items:center;gap:10px;padding:8px 10px 10px;overflow:hidden;box-shadow:0 12px 40px var(--shd)}
-#timer.on{display:flex}#timer.go{border-color:var(--gn);background:color-mix(in srgb,var(--gn) 14%,var(--sf))}
-#timer .tm{font:700 26px var(--disp);min-width:70px}#timer .lb{flex:1;font-size:12px;color:var(--mu);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#timer button{background:var(--sf2);border:1px solid var(--ln2);border-radius:10px;padding:8px 11px;min-height:40px;cursor:pointer;font-weight:600;font-size:13px}
-#timer .pg2{position:absolute;inset-inline-start:0;bottom:0;height:3px;background:var(--brand);transition:width .3s linear}#timer.go .pg2{background:var(--gn)}
+/* rest timer: one compact control. Row 1 = countdown · REST + exercise · adjust/skip; row 2 = next exercise. */
+#timer{position:fixed;inset-inline-start:10px;inset-inline-end:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:6;max-width:620px;margin:0 auto;background:var(--sf);border:1px solid var(--rule-strong,var(--ln2));border-radius:var(--r-s,4px);display:none;overflow:hidden}
+#timer.on{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tm lb ct" "nx nx nx";align-items:center;column-gap:10px;row-gap:3px;padding:8px 12px 11px}
+#timer.go{border-color:var(--gn)}
+#timer .tm{grid-area:tm;min-width:0;font:800 34px/1 var(--disp);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+#timer .lb{grid-area:lb;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 11px/1.2 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+#timer .lb .lk{display:block;font:700 10px/1.2 Inter;letter-spacing:.14em}
+#timer .lb .ln{display:block;overflow:hidden;text-overflow:ellipsis;font:600 13px/1.3 Inter;letter-spacing:0;text-transform:none;color:var(--tx)}
+#timer .tbt{grid-area:ct;display:flex;align-items:center;gap:4px}
+#timer .tnxl{grid-area:nx;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 12px/1.3 Inter;color:var(--dim)}#timer .tnxl[hidden]{display:none}#timer .tnxl b{color:var(--tx);font-weight:600}
+#timer button{min-width:38px;min-height:40px;padding:0 6px;background:none;border:1px solid var(--rule-strong,var(--ln2));border-radius:var(--r-s,4px);color:var(--tx);cursor:pointer;font:800 15px var(--disp);letter-spacing:.04em}
+#timer #tskip{min-width:44px;border-color:transparent;color:var(--dim);font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase}
+#timer .pg2{position:absolute;inset-inline-start:0;bottom:0;height:3px;background:var(--brand);transition:width .3s linear}
+#timer.warn .tm,#timer.warn .lb{color:var(--am)}#timer.warn .pg2{background:var(--am)}
+#timer.go .tm,#timer.go .lb{color:var(--gn)}#timer.go .pg2{background:var(--gn)}
+@media(max-width:380px){#timer.on{column-gap:8px;padding:8px 10px 11px}#timer .tm{font-size:30px}#timer button{min-width:36px;padding:0 5px}#timer #tskip{min-width:40px}}
 /* modal */
 #modal{position:fixed;inset:0;z-index:60;background:var(--scrim);display:none;align-items:flex-end;justify-content:center;padding:0}#modal.on{display:flex}
 .mb{max-width:460px;width:100%;padding:20px;background:var(--sf);border:1px solid var(--ln2);border-radius:20px 20px 0 0;max-height:90vh;overflow:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
@@ -411,7 +422,6 @@ input[type=file]::file-selector-button{height:48px;margin-block:0 0;margin-inlin
 .wform{border-radius:0 14px 0 14px}
 .mi2 button,.mbtn button{border-radius:0 12px 0 12px}.mbtn .pri{box-shadow:0 3px 0 color-mix(in srgb,var(--brand) 55%,#000)}
 .mb{border-radius:22px 22px 0 0;border-top:4px solid var(--brand)}@media(min-width:600px){.mb{border-radius:0 22px 0 22px}}
-#timer{border:2px solid var(--brand);border-radius:0 18px 0 18px}#timer .tm{font:italic 700 32px var(--disp)}#timer button{border-radius:0 10px 0 10px}
 #toast{border-radius:0 14px 0 14px;border-width:2px;font-weight:600}
 .dc{gap:8px}.dc span{display:block;margin-top:4px;line-height:1.35}.dc span+span{margin-top:2px}
 .dc button{padding:10px 12px 9px}
@@ -475,7 +485,7 @@ h1,h2,h3,h4{font-kerning:normal;text-rendering:optimizeLegibility}
 .shm b{font-size:30px;font-weight:800}.dbx b{font-size:34px}.pcs span{font-size:17px}.lxt b{font-size:19px}.lxr b{font-size:28px}
 .wd b{font-size:31px}.wkmeta b{font-size:28px}.trio button{font-size:22px}.wks button{font-size:19px}.sn{font-size:16px}.sr input{font-size:25px}
 .subt button{font-size:17px}.kick{font-size:13px;font-weight:800}.lempty b{font-size:26px}.ph b{font-size:19px}.dc b{font-size:28px}
-.hero .ring b{font-size:28px}.win .wst b{font-size:38px}#timer .tm{font-size:38px}.wn b{font-size:20px}.bdg{font-size:15px}
+.hero .ring b{font-size:28px}.win .wst b{font-size:38px}.wn b{font-size:20px}.bdg{font-size:15px}
 .wpanel button{font-size:15.5px}.box h2,.card.pad>h3:first-child{font-size:17px}
 /* theme picker */
 .themes.cmp{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:360px;padding:9px 8px 6px}
@@ -719,16 +729,6 @@ html[dir=rtl] .wseg i::after{transform-origin:100% 50%}
 .cfoot{gap:8px;padding:6px 12px 12px}
 .cfoot .lnk{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border:1px solid var(--ln2);background:var(--sf2);color:var(--tx);border-radius:12px}.cfoot .lnk .ic{color:var(--ac)}
 /* rest timer */
-#timer.on{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:2px;padding:10px 12px 14px}
-#timer .tm{grid-column:1;grid-row:1;min-width:0;line-height:1;font-variant-numeric:tabular-nums}
-#timer .lb{grid-column:2;grid-row:1;font-weight:600}
-#timer .tbt{grid-column:3;grid-row:1;display:flex;gap:6px}
-#timer .tnxl{grid-column:1/-1;grid-row:2;padding-top:4px;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#timer .tnxl[hidden]{display:none}
-#timer .tnxl b{color:var(--tx)}
-#timer button{min-width:46px;min-height:44px}
-#timer #tskip{min-width:60px;background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
-#timer .pg2{height:5px}
-#timer.warn .tm{color:var(--am)}#timer.warn .pg2{background:var(--am)}#timer.go .tm{color:var(--gn)}
 body.resting #main{margin-bottom:104px}
 /* finish summary */
 .fsum .wst{margin-bottom:10px}
@@ -869,7 +869,6 @@ html[lang=ar] .prc-m b,html[lang=ar] .prc-s b{font-style:normal}
 @media(max-width:380px){nav{inset-inline-start:8px;inset-inline-end:8px}nav{padding:5px 3px}nav button{letter-spacing:.02em;padding-inline:0}}
 @media(max-width:340px){nav button{font-size:7.5px;letter-spacing:0}}
 /* Rest timer: keep the label visible and every control on-screen at 320-380px */
-@media(max-width:380px){#timer.on{column-gap:8px;padding:8px 10px 12px}#timer .tm{font-size:32px}#timer .tbt{gap:4px}#timer button{min-width:42px;padding-inline:8px}#timer #tskip{min-width:52px}}
 /* Home "today" card: smaller set counter + heading sized to the space left, so long words (PROGRESS) stay inside the card */
 @media(max-width:440px){
  .today:not(.rest):not(.cpv) .tbig b{font-size:64px}
@@ -1078,20 +1077,11 @@ th{font:700 10px Inter;letter-spacing:var(--track-label);text-transform:uppercas
 #main .ex .cfoot{border-top:1px solid var(--ln2);margin-top:4px;padding:6px 10px 10px;gap:8px}
 #main .ex .cfoot .lnk{border-radius:0;font:800 12px Inter;letter-spacing:.1em;text-transform:uppercase}
 /* rest timer: solid slab */
-#timer{background:var(--sf);border:2px solid var(--brand);border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:8px 12px 12px;gap:10px}
-#timer .tm{font:italic 900 40px/.85 var(--disp);min-width:74px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-#timer .lb{font:800 11px/1.25 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:normal}
-#timer button{border-radius:0;border:2px solid var(--ln2);min-height:44px;min-width:46px;font:italic 900 15px var(--disp);letter-spacing:.06em;text-transform:uppercase}
-#timer #tskip{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-#timer .pg2{height:5px}
-#timer.warn{border-color:var(--am)}#timer.warn .tm{color:var(--am)}#timer.warn .pg2{background:var(--am)}
-#timer.go{border-color:var(--gn);background:var(--sf)}#timer.go .tm,#timer.go .lb{color:var(--gn)}
-#timer .tnxl{position:absolute;inset-inline:12px;bottom:8px;font:700 11px Inter;color:var(--dim)}
 /* actions */
 #main .finish{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);font:italic 900 20px var(--disp);letter-spacing:.14em;text-transform:uppercase;min-height:54px}
 #main .ghost{border-radius:0;border-width:2px;font:italic 900 15px var(--disp);letter-spacing:.14em;text-transform:uppercase;min-height:48px}
 #main .fe button{border-radius:0;font:italic 900 16px var(--disp)}
-@media(max-width:380px){#main .ex .lbl,#main .ex .sr,#main .ex .sr.wu{grid-template-columns:28px 1.1fr 1fr 44px;gap:5px}#main .ex .sr input{font-size:23px}#main .ex .sr .ck{width:44px;height:44px;flex-basis:44px}#timer .tm{font-size:36px;min-width:70px}}
+@media(max-width:380px){#main .ex .lbl,#main .ex .sr,#main .ex .sr.wu{grid-template-columns:28px 1.1fr 1fr 44px;gap:5px}#main .ex .sr input{font-size:23px}#main .ex .sr .ck{width:44px;height:44px;flex-basis:44px}}
 @media(min-width:900px){#main .ex .sr input{font-size:28px}}
 
 /* ===== TASK 4: STATISTICS / HISTORY / RECORDS (statsV, logV/logList, prCard; CSS-only, chart SVG untouched) ===== */
@@ -1628,14 +1618,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #main .ex .cfoot{border:0;margin:0;padding:var(--sp-2) 0 0;gap:var(--sp-4)}
 #main .ex .cfoot .lnk{border:0;background:none;border-radius:0;padding:10px 0;min-height:44px;font:800 12px Inter;letter-spacing:.12em;text-decoration:none;color:var(--ac)}
 /* rest timer */
-#timer{background:var(--sf);border:1px solid var(--rule-strong);border-top:3px solid var(--brand);border-radius:var(--r-s);clip-path:none;box-shadow:0 -12px 24px -16px var(--shd)}
-#timer .tm{font:800 44px/.85 var(--f-disp);font-style:normal;letter-spacing:-.01em}
-#timer .lb{font:700 11px/1.25 Inter;letter-spacing:.14em}
-#timer button{border:1px solid var(--rule-strong);border-radius:var(--r-s);font:800 16px var(--f-disp);font-style:normal;letter-spacing:.06em}
-#timer #tskip{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-#timer.warn{border-top-color:var(--am)}#timer.go{border-top-color:var(--gn)}
-#timer .pg2{height:3px}
-@media(max-width:380px){#timer .tm{font-size:34px}}
 /* controls */
 #main .finish{clip-path:none;border-radius:var(--r-xs);box-shadow:none;font:800 22px var(--f-disp);font-style:normal;letter-spacing:.12em;min-height:56px}
 #main .finish:not(.ready){background:transparent;color:var(--ac);border:2px solid var(--ac)}
@@ -1677,9 +1659,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #main .hero:has(#hpc) .meta{color:var(--dim)}
 #main .hero:has(#hpc) .hst span{color:var(--dim)}
 #main .hero:has(#hpc) .kick{opacity:1}
-#timer .lb,#timer .tnxl{color:var(--dim)}
-#timer .tnxl{font-size:12px}
-#timer.warn .lb{color:var(--am)}
 #main .wcnt{color:var(--dim)}
 
 /* ===== Readability correction: Home active workout + Coach =====
@@ -3331,7 +3310,10 @@ const mixHex=(a,b,t)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v
 const onC=h=>{const L=lum(h);return 1.05/(L+.05)>(L+.05)/.0555?"#ffffff":"#0a0a14"};window.__onC=onC;
 let PREFS={theme:"forma",mode:"dark",accent:""};
 try{const s=JSON.parse(localStorage.getItem("forma.prefs")||"null");if(s&&typeof s=="object"){if(THEMES[s.theme])PREFS.theme=s.theme;if(["dark","light","system"].includes(s.mode))PREFS.mode=s.mode;if(/^#[0-9a-f]{6}$/i.test(s.accent||""))PREFS.accent=s.accent}}catch(e){}
-function effLight(p){p=p||PREFS;return!!THEMES[p.theme].forceLight||p.mode=="light"||(p.mode=="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)}
+/* one retained MediaQueryList for the system appearance (a dropped reference can silently stop change events) */
+var SYSMQ=null;try{SYSMQ=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)")}catch(e){}
+function sysLight(){return!!SYSMQ&&!SYSMQ.matches}
+function effLight(p){p=p||PREFS;return!!THEMES[p.theme].forceLight||p.mode=="light"||(p.mode=="system"&&sysLight())}
 function palette(id,L){const t=THEMES[id];if(t.isL)return{gn:"#0e8f5f",am:"#a15a00",dgr:"#c4163b",...t.d,shd:"#1b1f3340",scrim:"#1b1f3399",scheme:"light",gg1:`color-mix(in srgb,${t.d.vi} 14%,transparent)`,gg2:`color-mix(in srgb,${t.d.bl} 14%,transparent)`};if(!L&&t.d)return{gn:"#3be0a4",am:"#ffb84a",dgr:"#ff6b84",...t.d,shd:"#000a",scrim:"#000b",scheme:"dark",gg1:`color-mix(in srgb,${t.d.g1} 80%,transparent)`,gg2:`color-mix(in srgb,${t.d.g2} 80%,transparent)`};
  const a=t.l;return{...LBASE,...(t.lb?t.lb:{bg:`color-mix(in srgb,${LBASE.bg} 94%,${a[0]} 6%)`,sf2:`color-mix(in srgb,${LBASE.sf2} 94%,${a[0]} 6%)`,sf3:`color-mix(in srgb,${LBASE.sf3} 92%,${a[0]} 8%)`,dgr:"#c4163b"}),bl:a[0],rd:a[1],vi:a[2],shd:"#1b1f3340",scrim:"#1b1f3399",scheme:"light",gg1:`color-mix(in srgb,${a[2]} 14%,transparent)`,gg2:`color-mix(in srgb,${a[0]} 14%,transparent)`,_a:a}}
 function applyPrefs(p){p=p||PREFS;const L=effLight(p),pal=palette(p.theme,L),r=document.documentElement.style,TK=THEMES[p.theme].ink,onC=TK?(h=>{const v=window.__onC(h);return v=="#0a0a14"?TK:v}):window.__onC,acc=L?(THEMES[p.theme].l):[pal.bl,pal.rd,pal.vi];
@@ -3344,7 +3326,12 @@ function setPref(k,v){PREFS[k]=v;try{localStorage.setItem("forma.prefs",JSON.str
 const TGROUPS=["Official","Dark & Bold","Deep & Rich","Light & Soft","Classic"];
 I18N.add("en",Object.fromEntries(Object.entries(THEMES).map(([k,v])=>["theme."+k,v.n]).concat(TGROUPS.map((g,i)=>["tg."+i,g]))));
 function themeTiles(){const L=effLight();return TGROUPS.map(g=>{const ids=TIDS.filter(id=>(THEMES[id].g||"Classic")==g);if(!ids.length)return"";return`<div class="tgh">${esc(t("tg."+TGROUPS.indexOf(g)))}</div>`+ids.map(id=>{const th=THEMES[id],pal=palette(id,L||!!th.forceLight),sv=Object.entries(pal).filter(([k])=>k[0]!="_"&&k!="scheme").map(([k,v])=>"--"+k.replace("gg","g")+":"+v).join(";"),a=L||th.forceLight?th.l:[pal.bl,pal.rd,pal.vi],on=PREFS.theme==id;return`<button class="tt ${on?"on":""}" data-theme="${id}" style="${sv}" aria-label="${esc(t("theme.aria",{n:t("theme."+id)}))}" aria-pressed="${on}"><span class="pvm"><i style="background:${a[0]}"></i><u style="border-inline-start-color:${a[0]}"><s style="background:${a[1]}"></s><s style="background:${a[2]}"></s></u></span><b>${esc(t("theme."+id))}</b></button>`}).join("")}).join("")}
-applyPrefs();try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if(PREFS.mode=="system")applyPrefs()})}catch(e){}
+applyPrefs();
+/* Follow System: re-apply on system change (and on resume, when mobile browsers can miss the event). Explicit Light/Dark is never touched. */
+var __lastSys=sysLight();
+function syncSystemTheme(){const L=sysLight();if(L===__lastSys)return;__lastSys=L;if(PREFS.mode!=="system")return;applyPrefs();try{if(typeof tab!=="undefined"&&tab==="data"&&typeof render==="function")render(true)}catch(e){}}
+if(SYSMQ&&!window.__formaSysThemeBound){window.__formaSysThemeBound=true;try{SYSMQ.addEventListener("change",syncSystemTheme)}catch(e){try{SYSMQ.addListener(syncSystemTheme)}catch(e2){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSystemTheme()});addEventListener("pageshow",syncSystemTheme)}
 </script></head><body>
 <header><div class="hin"><div class="logo"><i id="lg"></i><div><h1>FORMA</h1><small id="tagline">TRAIN · TRACK · PROGRESS</small></div></div><div class="wgrp"><button id="workspaceBtn" class="chip" type="button" style="min-width:0;overflow:hidden;text-overflow:ellipsis" aria-label="Switch workspace">☷ Workspace</button><span id="hs"></span></div></div></header>
 <div class="wrap"><div class="wks" id="wk"></div><div id="main"></div></div>
@@ -3845,7 +3832,7 @@ function tick(){const left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$("tm")
  if(left<=0&&!tDone){tDone=true;tb.classList.add("go");$("tl").textContent=t("timer.go");if(A.set.vib)try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}if(A.set.snd)beep()}}
 function beep(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();[0,.22,.44].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.12)})}catch(e){}}
 function stopT(){clearInterval(tIv);tIv=null;tb.classList.remove("on","go","warn");document.body.classList.remove("resting")}
-function startTimer(s,nm){clearInterval(tIv);tTot=s;tEnd=Date.now()+s*1000;tDone=false;tb.classList.add("on");tb.classList.remove("go","warn");document.body.classList.add("resting");$("tl").textContent=t("timer.restNm",{n:nm});tick();tIv=setInterval(tick,250);try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+function startTimer(s,nm){clearInterval(tIv);tTot=s;tEnd=Date.now()+s*1000;tDone=false;tb.classList.add("on");tb.classList.remove("go","warn");document.body.classList.add("resting");$("tl").innerHTML=`<span class="lk">${esc(t("timer.rest"))}</span><span class="ln">${esc(nm)}</span>`;tick();tIv=setInterval(tick,250);try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
 
 /* ================= HISTORICAL EDITOR ================= */
 const GROUPS=["Back","Chest","Shoulders","Arms","Legs","Core","Other"];
